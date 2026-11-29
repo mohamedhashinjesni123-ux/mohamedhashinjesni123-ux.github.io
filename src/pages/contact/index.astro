@@ -27,17 +27,17 @@ import { SITE_CONFIG } from '../../data/site';
 
           <label class="contact-field">
             Name
-            <input name="name" type="text" autocomplete="name" required />
+            <input name="name" type="text" autocomplete="name" placeholder="Alex Morgan" required />
           </label>
 
           <label class="contact-field">
             Email
-            <input name="email" type="email" autocomplete="email" required />
+            <input name="email" type="email" autocomplete="email" placeholder="name@example.com" required />
           </label>
 
           <label class="contact-field">
             Message
-            <textarea name="message" rows="5" required></textarea>
+            <textarea name="message" rows="5" placeholder="Hi Mohamed, I'd like to discuss a project." required></textarea>
           </label>
 
           <button type="submit" class="btn btn-primary">Send message</button>
@@ -142,6 +142,11 @@ import { SITE_CONFIG } from '../../data/site';
 
   .contact-field textarea {
     resize: vertical;
+  }
+
+  .contact-field :is(input, textarea)::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
   }
 
   .contact-form .btn {
