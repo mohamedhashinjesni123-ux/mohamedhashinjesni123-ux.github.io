@@ -1,0 +1,272 @@
+---
+import '../../styles/pages.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PROJECTS, type ProjectRecord } from '../../data/projects';
+
+export function getStaticPaths() {
+  return PROJECTS.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+export interface Props {
+  project: ProjectRecord;
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout
+  title={`${project.title} Case Study | Mohamed Hashin S.`}
+  description={project.summary}
+  activeNav="projects"
+  includePageStyles={true}
+>
+  <article class="container page-shell">
+    <a href="/projects/" class="breadcrumb-link">← Back to All Projects</a>
+
+    <header class="page-header">
+      <div class="case-hero-grid">
+        <div class="case-hero-copy">
+          <span class="page-eyebrow">{project.domainLabel} · {project.status}</span>
+          <h1 class="page-title">{project.fullTitle}</h1>
+          <p class="page-lead">{project.summary}</p>
+          <p class="case-contribution-lead">
+            <strong>Contribution:</strong> {project.contribution[0]}
+          </p>
+
+          <div class="case-hero-actions">
+            {project.labSlug && (
+              <a href={`/lab/${project.labSlug}/`} class="btn btn-primary btn-compact btn-glow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 2v7.31" />
+                  <path d="M14 9.3V2" />
+                  <path d="M8.5 2h7" />
+                  <path d="M14 9.3a6.5 6.5 0 1 1-4 0" />
+                </svg>
+                <span>Try {project.title} in Lab</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+            )}
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-compact btn-glow"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.6-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z" />
+                </svg>
+                <span>Source on GitHub</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-compact btn-glow"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M2 12h20" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+                <span>Live Deployment</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        </div>
+
+        {project.images[0] && (
+          <figure
+            class:list={[
+              'case-lead-media',
+              project.id === 'cursorly' && 'case-lead-media--mobile',
+            ]}
+          >
+            <img
+              src={project.images[0].src}
+              alt={project.images[0].alt}
+              width={project.images[0].width}
+              height={project.images[0].height}
+            />
+            <figcaption>{project.images[0].caption}</figcaption>
+          </figure>
+        )}
+      </div>
+
+      <nav class="case-jump-nav" aria-label="Case study sections">
+        <a href="#overview" class="case-jump-pill">Overview</a>
+        <a href="#architecture" class="case-jump-pill">Architecture</a>
+        <a href="#decisions" class="case-jump-pill">Decisions</a>
+        <a href="#testing" class="case-jump-pill">Testing</a>
+        <a href="#media" class="case-jump-pill">Media</a>
+      </nav>
+    </header>
+
+    <!-- Overview: Problem, Audience, Role & Outcome -->
+    <section id="overview" class="two-col-grid" aria-label="Project overview">
+      <div class="surface-card" style="display:grid;gap:0.75rem;">
+        <h2 class="case-section-title" style="margin:0;">Problem &amp; Audience</h2>
+        <p style="color:var(--text-secondary);font-size:0.92rem;">
+          <strong>Problem:</strong> {project.problem}
+        </p>
+        <p style="color:var(--text-secondary);font-size:0.92rem;">
+          <strong>Target Audience:</strong> {project.audience}
+        </p>
+        <p style="color:var(--text-secondary);font-size:0.92rem;">
+          <strong>Role:</strong> {project.role}
+        </p>
+      </div>
+
+      <div class="surface-card" style="display:grid;gap:0.75rem;">
+        <h2 class="case-section-title" style="margin:0;">Outcome &amp; Personal Contribution</h2>
+        <p style="color:var(--text-secondary);font-size:0.92rem;">{project.outcome}</p>
+        <ul class="bullet-list">
+          {project.contribution.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Annotated Interactive Architecture Sequence -->
+    <section id="architecture" class="case-section surface-card" aria-labelledby="arch-heading">
+      <h2 id="arch-heading" class="case-section-title">Architecture &amp; Data Flow</h2>
+      <p style="color:var(--text-secondary);font-size:0.92rem;margin-bottom:1rem;">
+        {project.architectureSummary}
+      </p>
+
+      <div class="arch-sequence" role="group" aria-label="Annotated architecture stages">
+        {
+          project.stages.map((stage, idx) => (
+            <button
+              type="button"
+              class:list={['arch-node-btn', idx === 0 && 'is-active']}
+              data-case-stage={idx}
+              data-case-stage-title={stage.label}
+              data-case-stage-summary={stage.summary}
+              data-case-stage-metric={stage.metric}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              <span>STAGE 0{idx + 1} · {stage.shortTag}</span>
+              <strong>{stage.label}</strong>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="evidence-card" style="margin-top:0.9rem;">
+        <div class="evidence-card-top">
+          <strong id="case-stage-detail-title">{project.stages[0]?.label}</strong>
+          <span id="case-stage-detail-metric" class="tech-tag">{project.stages[0]?.metric}</span>
+        </div>
+        <p id="case-stage-detail-summary" class="evidence-usage">{project.stages[0]?.summary}</p>
+      </div>
+
+      <ol class="case-stage-ordered-list">
+        {
+          project.stages.map((stage, idx) => (
+            <li>
+              <strong>{idx + 1}. {stage.label} ({stage.shortTag}):</strong> {stage.summary} <code>[{stage.metric}]</code>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- Engineering Decisions & Trade-offs -->
+    <section id="decisions" class="case-section" aria-labelledby="decisions-heading">
+      <h2 id="decisions-heading" class="case-section-title">Engineering Decisions &amp; Trade-Offs</h2>
+      <div class="two-col-grid">
+        {
+          project.decisions.map((dec) => (
+            <div class="surface-card" style="display:grid;gap:0.55rem;">
+              <h3 style="font-size:1rem;font-weight:700;">{dec.title}</h3>
+              <p style="font-size:0.88rem;color:var(--text-secondary);">
+                <strong>Decision:</strong> {dec.decision}
+              </p>
+              <p style="font-size:0.88rem;color:var(--text-muted);">
+                <strong>Trade-off:</strong> {dec.tradeoff}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Testing Evidence & Limitations -->
+    <section id="testing" class="case-section two-col-grid" aria-label="Verification and limitations">
+      <div class="surface-card" style="display:grid;gap:0.65rem;">
+        <h2 class="case-section-title" style="margin:0;">Testing &amp; Verification Evidence</h2>
+        <ul class="bullet-list">
+          {project.testingEvidence.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="surface-card" style="display:grid;gap:0.65rem;">
+        <h2 class="case-section-title" style="margin:0;">Known Limitations &amp; Scope</h2>
+        <ul class="bullet-list">
+          {project.limitations.map((item) => <li>{item}</li>)}
+        </ul>
+        <div class="tag-row" style="margin-top:0.35rem;">
+          {project.techStack.map((tech) => <span class="tech-tag">{tech}</span>)}
+        </div>
+        <div>
+          <a href={`/journey/#${project.journeyMilestoneId}`} class="evidence-link">
+            See milestone in Journey →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Project Media -->
+    <section id="media" class="case-section" aria-labelledby="media-heading">
+      <h2 id="media-heading" class="case-section-title">Captured Application Interfaces</h2>
+      <div class="screenshot-grid">
+        {
+          project.images.map((img) => (
+            <figure
+              class:list={[
+                'screenshot-figure',
+                project.id === 'cursorly' && 'screenshot-figure--mobile',
+              ]}
+            >
+              <img
+                src={img.src}
+                alt={img.alt}
+                width={img.width}
+                height={img.height}
+                loading="lazy"
+              />
+              <figcaption>{img.caption}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </section>
+  </article>
+
+  <script>
+    const stageBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-case-stage]'));
+    const titleEl = document.getElementById('case-stage-detail-title');
+    const metricEl = document.getElementById('case-stage-detail-metric');
+    const summaryEl = document.getElementById('case-stage-detail-summary');
+
+    stageBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stageBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        if (titleEl) titleEl.textContent = btn.getAttribute('data-case-stage-title') || '';
+        if (metricEl) metricEl.textContent = btn.getAttribute('data-case-stage-metric') || '';
+        if (summaryEl) summaryEl.textContent = btn.getAttribute('data-case-stage-summary') || '';
+      });
+    });
+  </script>
+</BaseLayout>

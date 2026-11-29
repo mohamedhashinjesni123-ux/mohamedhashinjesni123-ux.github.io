@@ -1,59 +1,44 @@
-# Mohamed Hashin S — Software Engineer Portfolio
+# Mohamed Hashin S. — Software Engineering Portfolio V2
 
-Personal software engineering portfolio built with semantic HTML5, modern CSS3, and vanilla JavaScript. Designed to run directly in any browser and deploy seamlessly via GitHub Pages with zero build step.
+Multi-page software engineering portfolio built with **Astro (static output)**, **TypeScript**, and **custom CSS**, designed as an Engineering Command Center with interactive browser simulations and verifiable project case studies.
 
-**Live Site:** [mohamedhashinjesni123-ux.github.io](https://mohamedhashinjesni123-ux.github.io/)
+## Site Structure
 
-## Project Structure
+| Route | Purpose |
+| --- | --- |
+| `/` | Engineering Command Center Home: identity & résumé actions, unified About / System Overview panel, 3-layer isometric stack, Featured Projects (`CompassLink`, `Cursorly`, `FairScore`), Coding Dashboard preview, and Engineering Lab entry. |
+| `/projects/` | Filterable project gallery with category filters and links to case studies, source, and Lab simulations. |
+| `/projects/<slug>/` | Detailed case studies for `compasslink`, `cursorly`, `fairscore`, `orbit`, and `smartwatch`. |
+| `/skills/` | Categorized capabilities with interactive project/Lab evidence links. |
+| `/coding/` | Public LeetCode contest rating and standings, interactive contest history, and solved totals by difficulty. |
+| `/journey/` | Chronological record of education (`9.03 CGPA`), VIT Parallax Hackathon Runner-Up, builds, and credentials. |
+| `/lab/` & `/lab/<slug>/` | Interactive Engineering Lab simulators (`compasslink-motion`, `cursorly-trackpad`, `orbit-migration`, `fairscore-explainability`, `engineering-workbench`, `smartwatch-replica`). |
+| `/contact/` | Public email with one-click copy fallback, GitHub, LinkedIn, and downloadable PDF résumé. |
 
-```text
-├── index.html
-├── css/
-│   └── style.css
-├── js/
-│   └── script.js
-├── assets/
-│   ├── icons/
-│   │   └── favicon.svg
-│   ├── images/
-│   │   └── og-preview.svg
-│   ├── projects/
-│   │   ├── compasslink/
-│   │   ├── cursorly/
-│   │   ├── fairscore/
-│   │   ├── orbit/
-│   │   └── smartwatch/
-│   └── resume/
-│       └── Mohamed_Hashin_S_Resume.pdf
-├── robots.txt
-├── sitemap.xml
-└── README.md
-```
+## Development, Build & Test Commands
 
-## Features
-
-- **Dark Mode (Default) & Light Mode Theme Toggle**
-  - **Dark Mode (Red & Black):** Deep obsidian surfaces (`#070709`, `#0f0e11`, `#141216`) with crimson/red accents (`#ef4444`, `#f87171`, `#b91c1c`).
-  - **Light Mode (Red & White):** Crisp white/neutral surfaces (`#ffffff`, `#fafafa`, `#fff5f5`) with high-contrast red accents (`#dc2626`, `#b91c1c`, `#991b1b`).
-  - Header theme toggle (`#theme-toggle`) persists the selection in `localStorage`, updates `<meta name="theme-color">`, prevents flash on reload, and redraws theme-aware canvas elements immediately.
-  - Red gradient `MH` SVG favicon (`assets/icons/favicon.svg`) and matching red-and-black Open Graph preview (`assets/images/og-preview.svg`).
-- **Floating Navigation & Scroll UX** — Sticky pill navbar with animated active-section indicator, top scroll progress bar, responsive mobile drawer, and circular back-to-top progress button.
-- **Interactive Engineering Workbench (Hero)** — Tabbed code, pipeline telemetry, and architecture node viewer across **Cursorly**, **CompassLink**, and **FairScore** modules.
-- **01 / Featured Work**
-  - **Cursorly** — Interactive trackpad simulator with smoothed delta readout and `WS` / `ADB` / `HID` transport switching, paired with Web Client UI screenshots.
-  - **CompassLink** — Theme-aware HTML5 Canvas 3D smartphone orientation wireframe with drag-to-orbit telemetry, paired with a 3D dashboard capture.
-  - **FairScore** — Explainable & fair credit risk visualization, multi-screen real app gallery, GitHub repo, and live demo.
-  - **Smartwatch UI Replica** — Switchable real watch menu screenshot gallery (`Face`, `Apps`, `Stats`, `Quick`, `Sports`, `Alerts`), GitHub repo, and live demo.
-- **02 / Technical Expertise & 03 / About & Education** — Categorized engineering stack (including **Android Studio** under Tooling & Environment), aligned academic profile (`9.03 CGPA`), and engineering principles.
-- **04 / Achievements** — VIT Parallax Hackathon Runner-Up spotlight with live demo link ([orbit.aayu.sh](https://orbit.aayu.sh/)) and a step-by-step **Edge ↔ Core** workload migration replay (`Steady`, `Surge`, `Migrate`, `Settled`).
-- **05 / Credentials, 06 / DSA & 07 / Contact** — Certifications showcase, algorithmic foundations banner, and one-click copy-to-clipboard email flow driven by `PORTFOLIO_CONFIG` in `js/script.js`.
-
-## Run Locally
-
-Open `index.html` directly in a browser, or serve the folder over a local static server:
+Requires Node.js LTS (`24.19.0`, see `.nvmrc`).
 
 ```bash
-python -m http.server 8000
+npm ci                 # Install dependencies from package-lock.json
+npm run dev            # Start Astro local dev server
+npm run check          # Run astro check and tsc --noEmit
+npm test               # Run Vitest unit tests (state machine, snapshot validation, simulation math)
+npm run build          # Build static production output to dist/
+npm run preview        # Preview the built static site locally
+npm run test:e2e       # Run Playwright E2E + axe-core WCAG 2.2 AA tests against dist/
 ```
 
-Then visit `http://localhost:8000`.
+### LeetCode sync
+
+The Pages workflow is scheduled hourly and also runs on pushes to `main` or on manual dispatch. It fetches the public `mohamed_hashin_s` LeetCode profile before building. The homepage and coding dashboard use the same data, and the dashboard displays the timestamp of the last successful sync.
+
+```bash
+npm run refresh:coding  # Refresh the profile locally before building
+```
+
+If LeetCode is unavailable, the workflow builds with the last successful sync from the Actions cache or the checked-in snapshot. The workflow requires GitHub Actions as the Pages build source for this repository.
+
+## Deployment
+
+`.github/workflows/deploy.yml` runs `npm ci`, `npm run check`, `npm test`, `npm run build`, and `npm run test:e2e` before uploading `./dist` to GitHub Pages.

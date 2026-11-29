@@ -1,0 +1,82 @@
+name: Deploy Portfolio V2 to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+      - name: Restore last successful LeetCode sync
+        uses: actions/cache/restore@v4
+        with:
+          path: src/data/coding-snapshot.json
+          key: leetcode-mohamed-hashin-s-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: leetcode-mohamed-hashin-s-v1-
+      - name: Refresh public LeetCode statistics
+        id: leetcode
+        continue-on-error: true
+        run: npm run refresh:coding
+      - name: Cache verified LeetCode statistics
+        if: steps.leetcode.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: src/data/coding-snapshot.json
+          key: leetcode-mohamed-hashin-s-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Type check
+        run: npm run check
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build static Astro site
+        run: npm run build
+        env:
+          PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io/
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run E2E and accessibility tests against dist
+        run: npm run test:e2e
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build-and-verify
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

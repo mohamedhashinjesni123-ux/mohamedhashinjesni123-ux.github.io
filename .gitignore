@@ -1,1 +1,6 @@
 mhsatgit.github.io/
+node_modules/
+dist/
+.astro/
+playwright-report/
+test-results/

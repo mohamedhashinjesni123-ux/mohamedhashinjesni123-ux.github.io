@@ -1,0 +1,121 @@
+---
+import '../../styles/pages.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { JOURNEY_MILESTONES } from '../../data/journey';
+---
+
+<BaseLayout
+  title="Journey & Credentials | Mohamed Hashin S."
+  description="Verified academic timeline, VIT Parallax Hackathon Runner-Up, independent builds, and technical credentials."
+  activeNav="journey"
+  includePageStyles={true}
+>
+  <div class="container page-shell">
+    <header class="page-header compact-page-header">
+      <span class="page-eyebrow">04 / JOURNEY &amp; CREDENTIALS</span>
+      <h1 class="page-title">Education, Milestones &amp; Builds</h1>
+      <p class="page-lead">
+        Chronological record of academic standing, hackathon teamwork, independent systems builds, and verified credentials.
+      </p>
+    </header>
+
+    <div class="timeline-list">
+      {
+        JOURNEY_MILESTONES.map((item) => (
+          <article
+            id={item.id}
+            class:list={['surface-card timeline-card interactive-card', item.id === 'vit-parallax' && 'timeline-spotlight']}
+          >
+            <div class="timeline-card-layout">
+              <div class="timeline-main-col">
+                <div class="timeline-meta">
+                  <span class="timeline-kind-badge">
+                    {item.kind === 'education' && (
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    )}
+                    {item.kind === 'hackathon' && (
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                    )}
+                    {item.kind === 'build' && (
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    )}
+                    {item.kind === 'certification' && (
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                    )}
+                    <span>{item.period} · {item.kind.toUpperCase()}</span>
+                  </span>
+                  <span>{item.organization}</span>
+                </div>
+
+                <h2 class="timeline-title">{item.title}</h2>
+                <p class="timeline-summary">{item.summary}</p>
+
+                <p class="timeline-highlight">
+                  <strong>Key Outcome:</strong> {item.outcomes[0]}
+                </p>
+
+                {item.outcomes.length > 1 && (
+                  <details class="milestone-details">
+                    <summary>More details ({item.outcomes.length - 1})</summary>
+                    <ul class="bullet-list" style="margin-top:0.5rem;">
+                      {item.outcomes.slice(1).map((outcome) => <li>{outcome}</li>)}
+                    </ul>
+                  </details>
+                )}
+
+                <div class="timeline-actions">
+                  {item.linkHref && item.linkLabel && (
+                    <a href={item.linkHref} class="btn btn-primary btn-compact">
+                      <span>{item.linkLabel}</span>
+                      <span class="btn-arrow" aria-hidden="true">→</span>
+                    </a>
+                  )}
+                  {item.id === 'vit-parallax' && (
+                    <a href="/lab/orbit-migration/" class="btn btn-secondary btn-compact">
+                      Watch ORBIT Replay
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              {item.id === 'vit-parallax' && (
+                <figure class="timeline-media">
+                  <img
+                    src="/assets/projects/orbit/frame-5.webp"
+                    alt="ORBIT Edge-Core workload orchestrator stabilized on edge-chennai with 9.2ms p95 latency"
+                    width="1680"
+                    height="1050"
+                    loading="lazy"
+                  />
+                  <figcaption>ORBIT simulation built during VIT Parallax Hackathon (Runner-Up, Team of 5).</figcaption>
+                </figure>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <section id="credentials" class="case-section surface-card" aria-labelledby="credentials-summary-heading">
+      <h2 id="credentials-summary-heading" class="case-section-title">Verified Academic &amp; Credential Summary</h2>
+      <div class="stats-grid-4">
+        <div class="stat-tile">
+          <span class="stat-tile-label">Current CGPA (B.E. CSE)</span>
+          <span class="stat-tile-value">9.03</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-label">Class XII / Class X</span>
+          <span class="stat-tile-value" style="font-size:1.2rem;">84.2% / 86.6%</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-label">Python Institute</span>
+          <span class="stat-tile-value" style="font-size:1.15rem;">PCEP &amp; PCAP</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-label">Cloud Coursework</span>
+          <span class="stat-tile-value" style="font-size:1.05rem;">AWS Essentials</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

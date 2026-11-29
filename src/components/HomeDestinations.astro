@@ -1,0 +1,81 @@
+---
+import { CODING_SNAPSHOT, formatMetricValue } from '../data/coding';
+
+const totalSolvedText = formatMetricValue(CODING_SNAPSHOT.metrics.totalSolved);
+const contestRatingText = formatMetricValue(CODING_SNAPSHOT.metrics.contestRating);
+---
+
+<section class="home-panels-grid" aria-label="Coding and Engineering Lab destinations">
+  <!-- Coding Dashboard Panel -->
+  <article class="destination-panel">
+    <div class="destination-head">
+      <div class="destination-title-row">
+        <span class="card-badge-icon" aria-hidden="true">&lt;/&gt;</span>
+        <div>
+          <h2>Coding Dashboard</h2>
+          <p>LeetCode contest ratings and solved problems.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="coding-summary-row">
+      <div class="coding-stat">
+        <span class="coding-stat-label">Problems Solved</span>
+        <span class="coding-stat-val">{totalSolvedText}</span>
+      </div>
+
+      <div class="coding-stat">
+        <span class="coding-stat-label">Contest Rating</span>
+        <span class="coding-stat-val">{contestRatingText}</span>
+      </div>
+
+      <a href="/coding/" class="btn btn-primary btn-compact">Explore rating history</a>
+      {CODING_SNAPSHOT.profileUrl && (
+        <a href={CODING_SNAPSHOT.profileUrl} class="btn btn-secondary btn-compact">View LeetCode profile</a>
+      )}
+    </div>
+  </article>
+
+  <!-- Engineering Lab Panel -->
+  <article class="destination-panel">
+    <div class="destination-head">
+      <div class="destination-title-row">
+        <span class="card-badge-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 2v7.31" />
+            <path d="M14 9.3V1.99" />
+            <path d="M8.5 2h7" />
+            <path d="M14 9.3a6.5 6.5 0 1 1-4 0" />
+          </svg>
+        </span>
+        <div>
+          <h2>Engineering Lab</h2>
+          <p>A space for experiments, prototypes, and technical explorations.</p>
+        </div>
+      </div>
+      <a href="/lab/" class="btn btn-primary btn-compact">
+        <span>Enter the Lab</span>
+        <span class="btn-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="lab-tiles-grid">
+      <a href="/lab/?filter=experiments" class="lab-tile">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 2v7.31"/><path d="M14 9.3V2"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>
+        <span>Experiments</span>
+      </a>
+      <a href="/lab/?filter=prototypes" class="lab-tile">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span>Prototypes</span>
+      </a>
+      <a href="/lab/?filter=tooling" class="lab-tile">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.82 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span>Tooling</span>
+      </a>
+      <a href="/lab/?filter=research" class="lab-tile">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Research</span>
+      </a>
+    </div>
+  </article>
+</section>

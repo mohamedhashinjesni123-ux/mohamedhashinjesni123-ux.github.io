@@ -1,0 +1,122 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '../styles/hover-glow.css';
+import { SITE_CONFIG, type NavItem } from '../data/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  activeNav?: NavItem['key'];
+  includeHomeStyles?: boolean;
+  includePageStyles?: boolean;
+}
+
+const {
+  title = SITE_CONFIG.meta.defaultTitle,
+  description = SITE_CONFIG.meta.defaultDescription,
+  activeNav,
+  includeHomeStyles = false,
+  includePageStyles = false,
+} = Astro.props;
+
+const canonicalUrl = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).toString()
+  : Astro.url.href;
+
+const ogImageUrl = Astro.site
+  ? new URL(SITE_CONFIG.meta.ogImage, Astro.site).toString()
+  : new URL(SITE_CONFIG.meta.ogImage, Astro.url).toString();
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE_CONFIG.owner.fullName} />
+    <meta name="theme-color" content="#09090d" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="icon" type="image/svg+xml" href={SITE_CONFIG.meta.favicon} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#f7f7fa' : '#09090d');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body class:list={[includeHomeStyles && 'is-home', includePageStyles && 'is-inner-page']}>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="ambient-backdrop" aria-hidden="true">
+      <div class="ambient-grid"></div>
+      <div class="ambient-streak ambient-streak--top-right"></div>
+      <div class="ambient-streak ambient-streak--mid-left"></div>
+    </div>
+
+    <Header activeNav={activeNav} />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <Footer />
+    <CommandPalette />
+    <div id="portfolio-hover-glow" class="pointer-glow" aria-hidden="true"></div>
+
+    <script>
+      import { initThemeController } from '../scripts/theme';
+      import { initMobileNav } from '../scripts/mobile-nav';
+      import { initTooltips } from '../scripts/tooltips';
+      import { initHoverGlow } from '../scripts/hover-glow';
+      import { initCommandPalette, type SearchIndexItem } from '../scripts/command-palette';
+
+      initThemeController();
+      initMobileNav();
+      initTooltips();
+      const glow = document.getElementById('portfolio-hover-glow');
+      if (glow) initHoverGlow(glow);
+
+      const dataEl = document.getElementById('command-palette-data');
+      if (dataEl?.textContent) {
+        try {
+          const items = JSON.parse(dataEl.textContent) as SearchIndexItem[];
+          initCommandPalette(items);
+        } catch {
+          // Graceful fallback if JSON fails
+        }
+      }
+    </script>
+  </body>
+</html>

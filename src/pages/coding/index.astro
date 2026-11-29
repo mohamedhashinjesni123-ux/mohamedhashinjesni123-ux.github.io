@@ -1,0 +1,205 @@
+---
+import '../../styles/pages.css';
+import '../../styles/coding.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CODING_SNAPSHOT as snapshot, formatMetricValue as metric } from '../../data/coding';
+
+const stats = snapshot.metrics;
+const history = [...snapshot.contestHistory].sort((a, b) => a.date.localeCompare(b.date));
+const last = history.at(-1);
+const formatDate = (value: string) => new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+}).format(new Date(value));
+const updatedAt = snapshot.updatedAt;
+const initialSyncLabel = updatedAt
+  ? `Last synced ${formatDate(updatedAt)} at ${new Date(updatedAt).toISOString().slice(11, 16)} UTC`
+  : 'Waiting for the first successful sync';
+
+const difficulties = [
+  { name: 'Easy', count: stats.easySolved },
+  { name: 'Medium', count: stats.mediumSolved },
+  { name: 'Hard', count: stats.hardSolved },
+];
+const upper = Math.ceil((Math.max(1500, ...history.map((entry) => entry.rating)) + 10) / 50) * 50;
+const lower = Math.floor((Math.min(1500, ...history.map((entry) => entry.rating)) - 10) / 50) * 50;
+const plotY = (rating: number) => 160 - ((rating - lower) / (upper - lower)) * 148;
+const points = history.map((entry, index) => ({
+  ...entry,
+  x: history.length === 1 ? 300 : 14 + (index / (history.length - 1)) * 572,
+  y: plotY(entry.rating),
+  dateLabel: formatDate(entry.date),
+}));
+const trace = points.map(({ x, y }) => `${x},${y}`).join(' ');
+const area = points.length > 1 ? `14,160 ${trace} 586,160` : '';
+const ratingChange = last && history.length > 1 ? last.rating - history[history.length - 2].rating : null;
+const formatRank = (rank: number | null) => rank === null ? 'Rank unavailable' : `Rank #${metric(rank)}`;
+---
+
+<BaseLayout
+  title="LeetCode Dashboard | Mohamed Hashin S."
+  description="Mohamed Hashin S.’s public LeetCode contest rating, rating history, and solved problems."
+  activeNav="coding"
+  includePageStyles={true}
+>
+  <div class="container page-shell coding-page">
+    <header class="coding-hero">
+      <div class="coding-intro">
+        <span class="coding-source"><span aria-hidden="true"></span> LeetCode</span>
+        <h1 class="page-title">Coding Dashboard</h1>
+        <p class="page-lead">My contest performance and solved problems from LeetCode.</p>
+        {snapshot.profileUrl && (
+          <a class="btn btn-secondary" href={snapshot.profileUrl}>
+            View @{snapshot.username} on LeetCode
+          </a>
+        )}
+      </div>
+      <div class="coding-rating">
+        <h2>Contest rating</h2>
+        <strong class="coding-rating-value">{metric(stats.contestRating)}</strong>
+        {ratingChange !== null && (
+          <span class="coding-rating-change" data-direction={ratingChange < 0 ? 'down' : 'up'}>
+            {ratingChange > 0 ? '+' : ''}{ratingChange} since the previous contest
+          </span>
+        )}
+      </div>
+    </header>
+
+    <div class="coding-sync">
+      <span>Hourly LeetCode sync</span>
+      {updatedAt ? <time datetime={updatedAt} data-coding-sync>{initialSyncLabel}</time> : <span>{initialSyncLabel}</span>}
+    </div>
+
+    <section class="coding-stats" aria-label="Contest statistics">
+      {[
+        { label: 'Peak rating', value: metric(stats.peakContestRating) },
+        { label: 'Contests attended', value: metric(stats.contestsAttended) },
+        { label: 'Global contest rank', value: stats.globalRanking === null ? '—' : `#${metric(stats.globalRanking)}` },
+        { label: 'Top percentile', value: metric(stats.topPercentage, '%') },
+      ].map(({ label, value }) => (
+        <div class="coding-stat-card"><span>{label}</span><strong>{value}</strong></div>
+      ))}
+    </section>
+
+    <div class="coding-panels">
+      <section class="coding-card rating-card" aria-labelledby="rating-history-heading">
+        <header>
+          <h2 id="rating-history-heading">Rating history</h2>
+          {last && <p>Move across the chart or use the Contest slider to inspect a result.</p>}
+        </header>
+        {last ? (
+          <div class="rating-explorer" data-rating-explorer>
+            <div class="rating-selection">
+              <div><strong data-contest-title>{last.title}</strong><span data-contest-date>{formatDate(last.date)}</span></div>
+              <div><strong data-contest-rating>{metric(last.rating)}</strong><span data-contest-rank>{formatRank(last.ranking)}</span></div>
+            </div>
+            <div class="rating-plot">
+              <div class="rating-scale" aria-hidden="true"><span>{upper}</span><span>{Math.round((upper + lower) / 2)}</span><span>{lower}</span></div>
+              <svg viewBox="0 0 600 172" preserveAspectRatio="none" role="img" aria-label="LeetCode contest rating over time. Contest details are available below the chart.">
+                <defs>
+                  <linearGradient id="rating-area" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="currentColor" stop-opacity=".25"/>
+                    <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                {[12, 86, 160].map((y) => <line class="rating-gridline" x1="0" x2="600" y1={y} y2={y} />)}
+                {area && <polygon points={area} fill="url(#rating-area)" />}
+                <polyline class="rating-trace" points={trace} pathLength="1" fill="none" vector-effect="non-scaling-stroke" />
+                {points.map((point, index) => (
+                  <circle
+                    class:list={['rating-point', index === points.length - 1 && 'is-current']}
+                    cx={point.x} cy={point.y} r="3" vector-effect="non-scaling-stroke"
+                    data-contest-point data-title={point.title} data-date={point.dateLabel}
+                    data-rating={metric(point.rating)} data-rank={formatRank(point.ranking)}
+                  />
+                ))}
+              </svg>
+            </div>
+            {points.length > 1 && (
+              <div class="rating-control">
+                <label for="coding-contest-slider">Contest</label>
+                <input id="coding-contest-slider" type="range" min="0" max={points.length - 1} value={points.length - 1}
+                  aria-valuetext={`${last.title}, ${formatDate(last.date)}, rating ${metric(last.rating)}, ${formatRank(last.ranking)}`} />
+                <span data-contest-position>{points.length} / {points.length}</span>
+              </div>
+            )}
+            <details class="rating-table">
+              <summary>View all contest results</summary>
+              <div class="rating-table-scroll">
+                <table>
+                  <thead><tr><th scope="col">Contest</th><th scope="col">Date</th><th scope="col">Rating</th><th scope="col">Rank</th></tr></thead>
+                  <tbody>
+                    {[...history].reverse().map((entry) => (
+                      <tr><th scope="row">{entry.title}</th><td><time datetime={entry.date}>{formatDate(entry.date)}</time></td><td>{metric(entry.rating)}</td><td>{metric(entry.ranking)}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        ) : <p>{updatedAt ? 'No rated contests are available yet.' : 'Contest history will appear after LeetCode syncs.'}</p>}
+      </section>
+
+      <section class="coding-card solved-card" aria-labelledby="solved-heading">
+        <h2 id="solved-heading">Problems solved</h2>
+        <strong class="solved-total">{metric(stats.totalSolved)}</strong>
+        <div class="difficulty-stack" aria-hidden="true">
+          {difficulties.map(({ name, count }) => (
+            <span data-difficulty={name.toLowerCase()} style={{ '--share': count ?? 0 }}></span>
+          ))}
+        </div>
+        <dl class="difficulty-list">
+          {difficulties.map(({ name, count }) => (
+            <div data-difficulty={name.toLowerCase()}><dt>{name}</dt><dd>{metric(count)}</dd></div>
+          ))}
+        </dl>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const syncedAt = document.querySelector<HTMLTimeElement>('[data-coding-sync]');
+    if (syncedAt && Date.now() - Date.parse(syncedAt.dateTime) > 3 * 3600_000) {
+      syncedAt.textContent += ' · Cached data';
+    }
+
+    const chart = document.querySelector<HTMLElement>('[data-rating-explorer]');
+    const svg = chart?.querySelector('svg');
+    const points = Array.from(chart?.querySelectorAll<SVGCircleElement>('[data-contest-point]') ?? []);
+    const slider = chart?.querySelector<HTMLInputElement>('#coding-contest-slider');
+    const title = chart?.querySelector('[data-contest-title]');
+    const date = chart?.querySelector('[data-contest-date]');
+    const rating = chart?.querySelector('[data-contest-rating]');
+    const rank = chart?.querySelector('[data-contest-rank]');
+    const position = chart?.querySelector('[data-contest-position]');
+    let selected = points.length - 1;
+
+    function selectContest(index: number) {
+      const point = points[index];
+      if (!point || !slider || !title || !date || !rating || !rank || !position) return;
+
+      points[selected]?.classList.remove('is-current');
+      point.classList.add('is-current');
+      selected = index;
+      title.textContent = point.dataset.title ?? '';
+      date.textContent = point.dataset.date ?? '';
+      rating.textContent = point.dataset.rating ?? '';
+      rank.textContent = point.dataset.rank ?? '';
+      position.textContent = `${index + 1} / ${points.length}`;
+      slider.value = String(index);
+      slider.setAttribute('aria-valuetext', `${title.textContent}, ${date.textContent}, rating ${rating.textContent}, ${rank.textContent}`);
+    }
+
+    slider?.addEventListener('input', () => selectContest(slider.valueAsNumber));
+    const selectAtPointer = (event: PointerEvent) => {
+      if (!svg || !slider) return;
+      const rect = svg.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width) * 600;
+      const index = Math.round(((x - 14) / 572) * (points.length - 1));
+      selectContest(Math.min(points.length - 1, Math.max(0, index)));
+    };
+    svg?.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'mouse') selectAtPointer(event);
+    });
+    svg?.addEventListener('pointerdown', selectAtPointer);
+  </script>
+</BaseLayout>

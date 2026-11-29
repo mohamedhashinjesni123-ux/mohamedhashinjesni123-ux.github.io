@@ -1,0 +1,142 @@
+---
+import '../../styles/pages.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SKILL_GROUPS } from '../../data/skills';
+
+const skillsMap = Object.fromEntries(
+  SKILL_GROUPS.flatMap((group) =>
+    group.skills.map((skill) => [
+      skill.id,
+      {
+        id: skill.id,
+        name: skill.name,
+        groupId: group.id,
+        groupTitle: group.title,
+        isLearning: skill.isLearning,
+        levelNote: skill.levelNote,
+        evidence: skill.evidence,
+      },
+    ])
+  )
+);
+---
+
+<BaseLayout
+  title="Skills & Evidence | Mohamed Hashin S."
+  description="Categorized technical skills across languages, frontend, backend, mobile systems, applied AI, and CS fundamentals linked to project evidence."
+  activeNav="skills"
+  includePageStyles={true}
+>
+  <div class="container page-shell">
+    <header class="page-header">
+      <span class="page-eyebrow">02 / TECHNICAL CAPABILITIES</span>
+      <h1 class="page-title">Engineering Stack &amp; Project Evidence</h1>
+      <p class="page-lead">
+        Select any skill to inspect how it was applied in verified projects or Engineering Lab simulations. Skills marked <em>Currently learning</em> indicate active expansion.
+      </p>
+    </header>
+
+    <div class="skills-layout">
+      <div class="skill-groups-stack">
+        {
+          SKILL_GROUPS.map((group) => (
+            <section
+              id={group.id}
+              class="surface-card skill-group-card"
+              data-skill-group={group.id}
+              aria-labelledby={`heading-${group.id}`}
+            >
+              <div class="skill-group-head">
+                <span class="card-badge-icon skill-cat-icon" aria-hidden="true">
+                  {group.id === 'languages' && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  )}
+                  {group.id === 'frontend' && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/><path d="M12 18v2"/></svg>
+                  )}
+                  {group.id === 'backend-data' && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+                  )}
+                  {group.id === 'mobile-systems' && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+                  )}
+                  {group.id === 'applied-ai' && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                  )}
+                  {group.id === 'fundamentals-tooling' && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                  )}
+                </span>
+                <div>
+                  <h2 id={`heading-${group.id}`} class="skill-group-title">{group.title}</h2>
+                  <p class="skill-group-sub">{group.subtitle}</p>
+                </div>
+              </div>
+
+              <div class="skill-btn-grid">
+                {group.skills.map((skill, sIdx) => {
+                  const isFirst = group.id === 'languages' && sIdx === 0;
+                  return (
+                    <button
+                      type="button"
+                      class:list={['skill-chip-btn', isFirst && 'is-active', skill.isLearning && 'is-learning']}
+                      data-skill-id={skill.id}
+                      data-skill-group-id={group.id}
+                      aria-pressed={isFirst ? 'true' : 'false'}
+                    >
+                      <span class="skill-selected-mark" aria-hidden="true">✓</span>
+                      <span>{skill.name}</span>
+                      {skill.isLearning && <span class="skill-learning-badge">Currently learning</span>}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div class="skill-group-evidence-slot" data-mobile-slot={group.id}></div>
+            </section>
+          ))
+        }
+      </div>
+
+      <div id="skills-desktop-aside-host" class="skills-aside-host">
+        <aside id="skill-evidence-panel" class="surface-card evidence-panel" aria-labelledby="skill-evidence-title">
+          <div class="evidence-panel-head">
+            <span id="skill-evidence-group" class="page-eyebrow">Languages · Selected Evidence</span>
+            <span class="tech-tag">Verified Application</span>
+          </div>
+          <h2 id="skill-evidence-title" class="evidence-title">Python</h2>
+          <p id="skill-evidence-note" class="tech-tag" hidden></p>
+
+          <ul id="skill-evidence-list" class="evidence-list" aria-live="polite">
+            {
+              SKILL_GROUPS[0].skills[0].evidence.map((ev) => (
+                <li class="evidence-card">
+                  <div class="evidence-card-top">
+                    <span class="evidence-kind-pill">
+                      {ev.targetType === 'lab' ? 'Lab / Practice' : 'Project Case Study'}
+                    </span>
+                    <a href={ev.href} class="evidence-link">{ev.label} →</a>
+                  </div>
+                  <p class="evidence-usage">{ev.usage}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script id="skills-evidence-data" type="application/json" set:html={JSON.stringify(skillsMap)} />
+  <script>
+    import { initSkillsExplorer, type SkillEvidenceEntry } from '../../scripts/skills-explorer';
+    const el = document.getElementById('skills-evidence-data');
+    if (el?.textContent) {
+      try {
+        initSkillsExplorer(JSON.parse(el.textContent) as Record<string, SkillEvidenceEntry>);
+      } catch {
+        // Static initial Python evidence remains visible
+      }
+    }
+  </script>
+</BaseLayout>

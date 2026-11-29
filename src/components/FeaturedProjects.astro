@@ -1,0 +1,177 @@
+---
+import { FEATURED_HOME_PROJECTS } from '../data/projects';
+---
+
+<section id="featured-projects" aria-labelledby="featured-projects-heading">
+  <div class="featured-head">
+    <h2 id="featured-projects-heading" class="featured-title">
+      <span class="featured-slashes" aria-hidden="true">//</span>
+      <span>Featured Projects</span>
+    </h2>
+    <a href="/projects/" class="view-all-link">
+      <span>View all projects</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <div class="featured-grid">
+    {
+      FEATURED_HOME_PROJECTS.map((project) => (
+        <article class="featured-card interactive-card" data-featured-card={project.id}>
+          <div class="featured-card-top">
+            <div class="featured-card-ident">
+              <span class="card-badge-icon" aria-hidden="true">
+                {project.id === 'compasslink' && (
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                    <polygon points="3 11 22 2 13 21 11 13 3 11" />
+                  </svg>
+                )}
+                {project.id === 'cursorly' && (
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                    <path d="M4 4l7 16 2.5-6.5L20 11 4 4z" />
+                  </svg>
+                )}
+                {project.id === 'fairscore' && (
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v18" />
+                    <path d="M5 7h14" />
+                    <path d="M5 7l-2.5 6h5L5 7z" />
+                    <path d="M19 7l-2.5 6h5L19 7z" />
+                    <path d="M8 21h8" />
+                  </svg>
+                )}
+              </span>
+              <div>
+                <h3 class="featured-card-title">{project.title}</h3>
+                <p class="featured-card-sub">{project.subtitle}</p>
+              </div>
+            </div>
+            <span class="domain-chip">{project.domainLabel}</span>
+          </div>
+
+          <div
+            class="featured-card-body"
+            data-card-preview-trigger={project.id}
+          >
+            <p class="featured-card-desc">{project.homeSummary}</p>
+
+            {project.id === 'compasslink' && (
+              <div class="card-cue-box" role="img" aria-label="Phone orientation axes diagram for CompassLink">
+                <svg viewBox="0 0 150 108" width="150" height="108" aria-hidden="true">
+                  <ellipse cx="75" cy="92" rx="46" ry="11" fill="none" stroke="rgba(239,68,68,0.28)" stroke-width="1" />
+                  <ellipse cx="75" cy="92" rx="28" ry="6.5" fill="none" stroke="rgba(239,68,68,0.2)" stroke-width="1" />
+                  <line x1="75" y1="54" x2="75" y2="10" stroke="#ef4444" stroke-width="1.5" />
+                  <line x1="75" y1="54" x2="28" y2="75" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2" />
+                  <line x1="75" y1="54" x2="122" y2="68" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2" />
+                  <text x="79" y="15" fill="#ef4444" font-size="10" font-family="monospace">Z</text>
+                  <text x="20" y="79" fill="currentColor" opacity="0.7" font-size="9" font-family="monospace">X</text>
+                  <text x="125" y="71" fill="currentColor" opacity="0.7" font-size="9" font-family="monospace">Y</text>
+                  <g transform="translate(75 54) rotate(12)">
+                    <rect x="-16" y="-30" width="32" height="60" rx="5" fill="#141218" stroke="#ef4444" stroke-width="1.5" />
+                    <circle cx="0" cy="0" r="4" fill="none" stroke="#f5f5f7" stroke-width="1" />
+                    <path d="M-8 0H8M0 -8V8" stroke="#f5f5f7" stroke-width="1" />
+                  </g>
+                </svg>
+              </div>
+            )}
+
+            {project.id === 'cursorly' && (
+              <div class="card-cue-box" role="img" aria-label="Touch input trace to desktop cursor output diagram for Cursorly">
+                <svg viewBox="0 0 164 108" width="164" height="108" aria-hidden="true">
+                  <rect x="8" y="10" width="22" height="36" rx="4" fill="#141218" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.2" />
+                  <path d="M42 22c4 3 4 9 0 12M48 18c6 5 6 15 0 20M54 14c8 8 8 20 0 28" fill="none" stroke="#ef4444" stroke-width="1.3" stroke-linecap="round" />
+                  <rect x="74" y="12" width="54" height="32" rx="3" fill="#141218" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.2" />
+                  <path d="M97 22l9 7-4 1.2 1.8 4.2-2.2 1-1.8-4.2-2.8 2.4V22z" fill="#f5f5f7" />
+                  <text x="8" y="64" fill="currentColor" opacity="0.68" font-size="7.5" font-family="sans-serif">Input Signal (touch)</text>
+                  <path d="M8 74 H34 Q42 64 50 74 T76 74 T106 74 T138 74 H154" fill="none" stroke="#ef4444" stroke-width="1.4" />
+                  <text x="8" y="90" fill="currentColor" opacity="0.68" font-size="7.5" font-family="sans-serif">Cursor Movement (PC)</text>
+                  <path d="M8 100 H44 L52 94 L60 100 H102 L110 95 L118 100 H154" fill="none" stroke="#ef4444" stroke-width="1.4" />
+                </svg>
+              </div>
+            )}
+
+            {project.id === 'fairscore' && (
+              <div class="card-cue-box" role="img" aria-label="Sample feature contribution bars and fairness indicator for FairScore">
+                <div style="display:grid;gap:4px;font-size:10px;">
+                  <div style="font-weight:600;color:var(--text-secondary);margin-bottom:2px;">Model Explanation (Sample)</div>
+                  <div style="display:grid;grid-template-columns:54px 1fr;align-items:center;gap:6px;">
+                    <span style="color:var(--text-muted)">Duration</span>
+                    <span style="height:6px;border-radius:3px;background:rgba(255,255,255,0.08);overflow:hidden;display:block;"><span style="display:block;width:72%;height:100%;background:#ef4444;"></span></span>
+                  </div>
+                  <div style="display:grid;grid-template-columns:54px 1fr;align-items:center;gap:6px;">
+                    <span style="color:var(--text-muted)">Amount</span>
+                    <span style="height:6px;border-radius:3px;background:rgba(255,255,255,0.08);overflow:hidden;display:block;"><span style="display:block;width:62%;height:100%;background:#f87171;"></span></span>
+                  </div>
+                  <div style="display:grid;grid-template-columns:54px 1fr;align-items:center;gap:6px;">
+                    <span style="color:var(--text-muted)">Savings</span>
+                    <span style="height:6px;border-radius:3px;background:rgba(255,255,255,0.08);overflow:hidden;display:block;"><span style="display:block;width:48%;height:100%;background:#dc2626;"></span></span>
+                  </div>
+                </div>
+                <div class="cue-fairness-pill">
+                  <strong>✓ Fairness Analysis</strong>
+                  <span>Evaluates &amp; mitigates group bias.</span>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div class="featured-card-actions">
+            <div class="featured-card-links">
+              <a href={`/projects/${project.slug}/`} class="btn btn-primary btn-compact">
+                <span>View Project</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="icon-btn icon-btn--glow"
+                  aria-label="View source on GitHub"
+                  data-tooltip="View source on GitHub"
+                >
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.6-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z" />
+                  </svg>
+                </a>
+              )}
+              {project.labSlug && (
+                <a
+                  href={`/lab/${project.labSlug}/`}
+                  class="icon-btn icon-btn--glow"
+                  aria-label={`Open ${project.title} in Engineering Lab`}
+                  data-tooltip="Open in Lab"
+                >
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 2v7.31" />
+                    <path d="M14 9.3V2" />
+                    <path d="M8.5 2h7" />
+                    <path d="M14 9.3a6.5 6.5 0 1 1-4 0" />
+                  </svg>
+                </a>
+              )}
+            </div>
+
+            <button
+              type="button"
+              class="preview-system-btn"
+              data-preview-btn={project.id}
+              aria-pressed="false"
+            >
+              Preview system
+            </button>
+
+            <button
+              type="button"
+              class="jump-overview-btn"
+              data-overview-jump={project.id}
+              hidden
+            >
+              Jump to System Overview ↑
+            </button>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

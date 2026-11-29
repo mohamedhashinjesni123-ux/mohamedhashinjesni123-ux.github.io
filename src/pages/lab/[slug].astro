@@ -1,0 +1,533 @@
+---
+import '../../styles/pages.css';
+import '../../styles/lab.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LAB_ENTRIES, type LabEntry } from '../../data/lab';
+import { getProjectBySlug } from '../../data/projects';
+import { evaluateFairScoreTeachingModel, FAIRSCORE_PRESETS } from '../../simulations/fairscore';
+
+export function getStaticPaths() {
+  return LAB_ENTRIES.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+export interface Props {
+  entry: LabEntry;
+}
+
+const { entry } = Astro.props;
+const project = entry.projectSlug ? getProjectBySlug(entry.projectSlug) : undefined;
+const stages = project?.stages ?? [];
+const initialFairScore = entry.interactiveKind === 'fairscore'
+  ? {
+      baseline: evaluateFairScoreTeachingModel(FAIRSCORE_PRESETS.balanced, 'baseline').riskProbabilityPct,
+      mitigated: evaluateFairScoreTeachingModel(FAIRSCORE_PRESETS.balanced, 'mitigated'),
+    }
+  : null;
+
+const tryFirstHints: Record<string, string> = {
+  compasslink: 'Drag the handset or choose an orientation preset. The heading dial and quaternion update together.',
+  cursorly: 'Replay the same gesture with Stable and Responsive filtering to compare how closely the cursor follows the raw input.',
+  orbit: 'Try a traffic surge or higher WAN delay, then play the recorded trace to follow an actual migration.',
+  fairscore: 'Pick an applicant preset and compare the two scoring modes for the same input.',
+  workbench: 'Choose a module, then select a pipeline stage to see the corresponding lines of code.',
+  smartwatch: 'Swipe the display, use the arrow keys, or select a screen directly.',
+};
+---
+
+<BaseLayout
+  title={`${entry.title} | Engineering Lab`}
+  description={entry.purpose}
+  activeNav="lab"
+  includePageStyles={true}
+>
+  <article class="container page-shell" data-lab-kind={entry.interactiveKind}>
+    <a href="/lab/" class="breadcrumb-link">← Back to Engineering Lab</a>
+
+    <header class="page-header compact-page-header lab-hero">
+      <span class="page-eyebrow">{entry.categoryLabel} · {entry.status}</span>
+      <h1 class="page-title">{entry.title}</h1>
+      <p class="page-lead">{entry.purpose}</p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:0.55rem;margin-top:0.35rem;">
+        {project && (
+          <a href={`/projects/${project.slug}/`} class="btn btn-secondary btn-compact btn-glow">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>Read {project.title} Case Study</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+        )}
+        {entry.repoUrl && (
+          <a href={entry.repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact btn-glow">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.6-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+            <span>Source on GitHub</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+        {entry.liveUrl && (
+          <a href={entry.liveUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact btn-glow">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>External Live Deployment</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
+    </header>
+
+    <p class="lab-instruction">{tryFirstHints[entry.interactiveKind]}</p>
+
+    <!-- Interactive Simulator Section -->
+    {entry.interactiveKind === 'compasslink' && (
+      <section class="lab-workbench-grid" aria-label="CompassLink 3D orientation experiment">
+        <div class="surface-card lab-output">
+          <div class="lab-stage-box compass-stage">
+            <div class="compass-dial" aria-hidden="true">
+              <span>N</span><span>E</span><span>S</span><span>W</span><i id="lab-compass-needle"></i>
+            </div>
+            <canvas
+              id="lab-compass-canvas"
+              width="380"
+              height="240"
+              aria-label="Interactive 3D smartphone orientation wireframe"
+            ></canvas>
+            <span class="tech-tag">Simulated Telemetry · Drag canvas or scrub sliders</span>
+          </div>
+
+          <div class="stats-grid-4">
+            <div id="lab-tile-yaw" class="stat-tile"><span class="stat-tile-label">Heading (Z / Yaw)</span><span id="lab-read-heading" class="stat-tile-value" style="font-size:1.15rem;">169.5°</span></div>
+            <div id="lab-tile-pitch" class="stat-tile"><span class="stat-tile-label">Pitch (X)</span><span id="lab-read-pitch" class="stat-tile-value" style="font-size:1.15rem;">-18.3°</span></div>
+            <div id="lab-tile-roll" class="stat-tile"><span class="stat-tile-label">Roll (Y)</span><span id="lab-read-roll" class="stat-tile-value" style="font-size:1.15rem;">+9.2°</span></div>
+            <div class="stat-tile"><span class="stat-tile-label">Quat (W, Z)</span><span id="lab-read-quat" class="stat-tile-value" style="font-size:1.15rem;">0.96, 0.23</span></div>
+          </div>
+        </div>
+
+        <div class="surface-card lab-controls-panel">
+          <h2 class="case-section-title" style="margin:0;">Orientation Controls</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <button type="button" id="lab-compass-sample" class="btn btn-primary btn-compact" aria-pressed="false">Play Sample</button>
+            <button type="button" id="lab-compass-auto" class="btn btn-secondary btn-compact" aria-pressed="false">Auto Orbit</button>
+            <button type="button" id="lab-compass-reset" class="btn btn-secondary btn-compact">Reset</button>
+          </div>
+          <div class="lab-options" role="group" aria-label="Orientation presets">
+            <button type="button" class="filter-btn" data-compass-preset="0,0,0">Level</button>
+            <button type="button" class="filter-btn" data-compass-preset="45,0,0">Pitch 45°</button>
+            <button type="button" class="filter-btn" data-compass-preset="0,45,0">Roll 45°</button>
+            <button type="button" class="filter-btn" data-compass-preset="0,0,90">Yaw 90°</button>
+          </div>
+          <label class="control-field">
+            <span class="control-field-head"><span>Pitch (° · X-Axis)</span><strong id="lab-compass-pitch-val">-18°</strong></span>
+            <input id="lab-compass-pitch" type="range" min="-60" max="60" value="-18" />
+          </label>
+          <label class="control-field">
+            <span class="control-field-head"><span>Roll (° · Y-Axis)</span><strong id="lab-compass-roll-val">9°</strong></span>
+            <input id="lab-compass-roll" type="range" min="-60" max="60" value="9" />
+          </label>
+          <label class="control-field">
+            <span class="control-field-head"><span>Yaw (° · Z-Axis)</span><strong id="lab-compass-yaw-val">28°</strong></span>
+            <input id="lab-compass-yaw" type="range" min="-180" max="180" value="28" />
+          </label>
+        </div>
+      </section>
+    )}
+
+    {entry.interactiveKind === 'cursorly' && (
+      <section class="lab-workbench-grid" aria-label="Cursorly trackpad and One Euro filter experiment">
+        <div class="surface-card lab-output">
+          <div class="lab-stage-box cursorly-stage">
+            <div class="cursorly-phone">
+              <div
+                id="lab-cursorly-surface"
+                class="cursorly-phone-screen"
+                role="group"
+                aria-label="Phone trackpad. Drag here to move the cursor on the computer display."
+              >
+                <span class="cursorly-trackpad-label">Trackpad</span>
+                <span class="cursorly-hint">Drag here</span>
+              </div>
+            </div>
+
+            <div class="cursorly-computer">
+              <div class="cursorly-monitor">
+                <span class="cursorly-monitor-label">Computer display</span>
+                <div class="cursorly-screen" id="lab-cursorly-display">
+                  <div class="cursorly-cursor-field" aria-hidden="true">
+                    <span class="cursorly-raw" id="lab-cursorly-raw"></span>
+                    <span class="cursorly-pointer" id="lab-cursorly-pointer">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 3L19 12L12 14L9 21L5 3Z" fill="#f5f5f7" stroke="#ef4444" stroke-width="1.8"/></svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <span class="cursorly-monitor-stand" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="trace-compare-box" aria-label="Simultaneous raw and smoothed X-axis trace comparison">
+            <div class="trace-legend">
+              <span><strong>Horizontal position</strong></span>
+              <span class="trace-legend-items">
+                <span class="legend-raw">● Raw Touch</span>
+                <span class="legend-smooth">━ One Euro Smoothed</span>
+              </span>
+            </div>
+            <svg id="lab-cursorly-trace-svg" viewBox="0 0 320 68" class="trace-svg" role="img" aria-label="Raw versus One Euro smoothed cursor trace">
+              <line x1="0" y1="34" x2="320" y2="34" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 3" />
+              <polyline id="lab-cursorly-trace-raw" fill="none" stroke="#8b8996" stroke-width="1.6" stroke-dasharray="3 2" points="0,34 320,34" />
+              <polyline id="lab-cursorly-trace-smooth" fill="none" stroke="#ef4444" stroke-width="2.2" points="0,34 320,34" />
+            </svg>
+            <p class="lab-caption">Modeled raw-to-smoothed gap <strong id="lab-cursorly-gap">0.0 px</strong></p>
+          </div>
+
+          <div class="stats-grid-4">
+            <div class="stat-tile"><span class="stat-tile-label">Transport</span><span id="lab-cursorly-transport" class="stat-tile-value" style="font-size:1.05rem;">WebSocket</span></div>
+            <div class="stat-tile"><span class="stat-tile-label">Smoothed Delta</span><span id="lab-cursorly-delta" class="stat-tile-value" style="font-size:1.05rem;">+0.00, +0.00 px</span></div>
+            <div class="stat-tile"><span class="stat-tile-label">Sub-pixel Carry</span><span id="lab-cursorly-subpixel" class="stat-tile-value" style="font-size:1.05rem;">(0.000, 0.000)</span></div>
+            <div class="stat-tile"><span class="stat-tile-label">Packet Size</span><span id="lab-cursorly-packet" class="stat-tile-value" style="font-size:1.05rem;">18 B</span></div>
+          </div>
+        </div>
+
+        <div class="surface-card lab-controls-panel">
+          <h2 class="case-section-title" style="margin:0;">Filter &amp; Transport Controls</h2>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <button type="button" id="lab-cursorly-replay" class="btn btn-primary btn-compact">Replay Sample Trace</button>
+            <button type="button" id="lab-cursorly-reset" class="btn btn-secondary btn-compact">Reset</button>
+          </div>
+          <div class="lab-options" role="group" aria-label="Filter presets">
+            <button type="button" class="filter-btn" data-cursorly-preset="0.4,0.01" aria-pressed="false">Stable</button>
+            <button type="button" class="filter-btn is-active" data-cursorly-preset="1.2,0.04" aria-pressed="true">Balanced</button>
+            <button type="button" class="filter-btn" data-cursorly-preset="3.6,0.12" aria-pressed="false">Responsive</button>
+          </div>
+
+          <div>
+            <span class="page-eyebrow" style="display:block;margin-bottom:0.4rem;">Transport Mode</span>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+              <button type="button" class="filter-btn is-active" data-lab-transport="WebSocket" aria-pressed="true">WS</button>
+              <button type="button" class="filter-btn" data-lab-transport="ADB Kernel" aria-pressed="false">ADB</button>
+              <button type="button" class="filter-btn" data-lab-transport="BLE HID" aria-pressed="false">HID</button>
+            </div>
+          </div>
+
+          <label class="control-field">
+            <span class="control-field-head"><span>One Euro Min Cutoff (Hz)</span><strong id="lab-cursorly-cutoff-val">1.2 Hz</strong></span>
+            <input id="lab-cursorly-cutoff" type="range" min="0.2" max="5.0" step="0.2" value="1.2" />
+          </label>
+
+          <label class="control-field">
+            <span class="control-field-head"><span>Velocity Beta</span><strong id="lab-cursorly-beta-val">0.040</strong></span>
+            <input id="lab-cursorly-beta" type="range" min="0" max="0.2" step="0.01" value="0.04" />
+          </label>
+
+          <div>
+            <span class="page-eyebrow" style="display:block;margin-bottom:0.4rem;">Keyboard Nudge</span>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+              <button type="button" class="btn btn-secondary btn-compact" data-nudge="-0.08,0">← Left</button>
+              <button type="button" class="btn btn-secondary btn-compact" data-nudge="0,-0.08">↑ Up</button>
+              <button type="button" class="btn btn-secondary btn-compact" data-nudge="0,0.08">↓ Down</button>
+              <button type="button" class="btn btn-secondary btn-compact" data-nudge="0.08,0">Right →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {entry.interactiveKind === 'orbit' && (
+      <section class="lab-workbench-grid" aria-label="ORBIT workload migration simulation">
+        <div class="surface-card lab-output">
+          <!-- Interactive Edge-Core Topology Path -->
+          <div id="lab-orbit-topology" class="orbit-topology" data-migrating="false" aria-label="Simulated Edge-Core migration path">
+            <div class="orbit-node is-active" id="orbit-node-core">
+              <span>CORE</span>
+              <strong>core-1</strong>
+            </div>
+            <div class="orbit-link-track" aria-hidden="true">
+              <span class="orbit-link-line"></span>
+              <span class="orbit-packet-pulse"></span>
+              <span class="orbit-link-label">K3d + netem</span>
+            </div>
+            <div class="orbit-node" id="orbit-node-edge">
+              <span>EDGE</span>
+              <strong>edge-chennai</strong>
+            </div>
+          </div>
+
+          <figure class="screenshot-figure">
+            <img
+              id="lab-orbit-img"
+              src="/assets/projects/orbit/frame-1.webp"
+              alt="ORBIT Edge-Core workload orchestrator steady state with inference-api on core-1"
+              width="1680"
+              height="1050"
+            />
+            <figcaption id="lab-orbit-caption">inference-api running on core-1</figcaption>
+          </figure>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+            <button type="button" class="filter-btn is-active" data-lab-orbit-step="0" aria-pressed="true">1. Steady</button>
+            <button type="button" class="filter-btn" data-lab-orbit-step="1" aria-pressed="false">2. Surge</button>
+            <button type="button" class="filter-btn" data-lab-orbit-step="2" aria-pressed="false">3. Migrate</button>
+            <button type="button" class="filter-btn" data-lab-orbit-step="3" aria-pressed="false">4. Settled</button>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="stat-tile"><span class="stat-tile-label">Active Placement</span><span id="lab-orbit-placement" class="stat-tile-value" style="font-size:1.2rem;">core-1</span></div>
+            <div class="stat-tile"><span id="lab-orbit-p95-label" class="stat-tile-label">Recorded p95</span><span id="lab-orbit-p95" class="stat-tile-value" style="font-size:1.2rem;">28.4 ms</span></div>
+          </div>
+          <div id="lab-orbit-budget" class="lab-budget" data-over-cap="false">
+            <span>Forecast load as a share of core capacity</span>
+            <strong id="lab-orbit-budget-value">70%</strong>
+            <meter id="lab-orbit-meter" min="0" max="100" value="70" aria-label="Core capacity used"></meter>
+          </div>
+          <p id="lab-orbit-reason" class="lab-caption" hidden></p>
+        </div>
+
+        <div class="surface-card lab-controls-panel">
+          <h2 class="case-section-title" style="margin:0;">Cluster &amp; netem Conditions</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <button type="button" id="lab-orbit-eval" class="btn btn-primary btn-compact">Evaluate Controller</button>
+            <button type="button" id="lab-orbit-play" class="btn btn-secondary btn-compact" aria-pressed="false">Play Trace</button>
+            <button type="button" id="lab-orbit-reset" class="btn btn-secondary btn-compact">Reset</button>
+          </div>
+          <div class="lab-options" role="group" aria-label="Cluster scenarios">
+            <button type="button" class="filter-btn" data-orbit-preset="420,600,24">Steady traffic</button>
+            <button type="button" class="filter-btn" data-orbit-preset="750,600,24">Traffic surge</button>
+            <button type="button" class="filter-btn" data-orbit-preset="420,600,80">High WAN delay</button>
+          </div>
+          <label class="control-field">
+            <span class="control-field-head"><span>Chennai +60s Load (rps)</span><strong id="lab-orbit-load-val">420 rps</strong></span>
+            <input id="lab-orbit-load" type="range" min="150" max="950" step="10" value="420" />
+          </label>
+          <label class="control-field">
+            <span class="control-field-head"><span>Core Capacity Cap (rps)</span><strong id="lab-orbit-cap-val">600 rps</strong></span>
+            <input id="lab-orbit-cap" type="range" min="300" max="800" step="20" value="600" />
+          </label>
+          <label class="control-field">
+            <span class="control-field-head"><span>WAN netem Latency (ms)</span><strong id="lab-orbit-lat-val">24 ms</strong></span>
+            <input id="lab-orbit-lat" type="range" min="10" max="120" step="2" value="24" />
+          </label>
+          <div>
+            <span id="lab-orbit-badge" class="tech-tag">1 / 4 · Steady State</span>
+          </div>
+          <div id="lab-orbit-log" class="log-feed" aria-label="Migration activity log">
+            <div>[INIT] Steady baseline on core-1.</div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {entry.interactiveKind === 'fairscore' && (
+      <section class="lab-workbench-grid" aria-label="FairScore educational explainability and fairness simulator">
+        <div class="surface-card lab-output">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
+            <div>
+              <span class="page-eyebrow">EDUCATIONAL TEACHING MODEL (UCI GERMAN CREDIT SCHEMA)</span>
+              <h2 class="case-section-title" style="margin:0.2rem 0 0;">Risk Prediction &amp; Guarded Attributions</h2>
+            </div>
+            <div class="stat-tile" style="padding:0.65rem 1rem;">
+              <span class="stat-tile-label">Modeled Default Risk</span>
+              <span class="stat-tile-value" style="font-size:1.25rem;"><span id="lab-fs-risk-val">{initialFairScore?.mitigated.riskProbabilityPct}%</span> · <span id="lab-fs-band-val">{initialFairScore?.mitigated.band}</span></span>
+            </div>
+          </div>
+
+          <div class="fs-comparison" aria-label="Modeled risk comparison">
+            <div><span>Baseline risk</span><strong id="lab-fs-baseline-risk">{initialFairScore?.baseline}%</strong></div>
+            <div><span>Mitigated risk</span><strong id="lab-fs-mitigated-risk">{initialFairScore?.mitigated.riskProbabilityPct}%</strong></div>
+          </div>
+          <h3 class="lab-section-label">Feature contributions</h3>
+          <div id="lab-fs-bars" style="display:grid;gap:0.7rem;"></div>
+          <p class="lab-caption">The comparison group is excluded from feature explanations.</p>
+
+          <h3 class="lab-section-label">Group audit metrics</h3>
+          <div id="lab-fs-metrics" class="stats-grid-4"></div>
+        </div>
+
+        <div class="surface-card lab-controls-panel">
+          <h2 class="case-section-title" style="margin:0;">Applicant &amp; Mitigation Controls</h2>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+            <button type="button" class="filter-btn" data-lab-fs-preset="balanced">Balanced Preset</button>
+            <button type="button" class="filter-btn" data-lab-fs-preset="elevated">Elevated Preset</button>
+            <button type="button" class="filter-btn" data-lab-fs-preset="lowRisk">Low-Risk Preset</button>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+            <button type="button" class="filter-btn" data-lab-fs-mode="baseline" aria-pressed="false">Baseline RF</button>
+            <button type="button" class="filter-btn is-active" data-lab-fs-mode="mitigated" aria-pressed="true">Fairlearn Mitigated</button>
+          </div>
+
+          <label class="control-field">
+            <span class="control-field-head"><span>Duration (months)</span><strong id="lab-fs-duration-val">18 mo</strong></span>
+            <input id="lab-fs-duration" type="range" min="6" max="60" step="6" value="18" />
+          </label>
+          <label class="control-field">
+            <span class="control-field-head"><span>Credit Amount (DM)</span><strong id="lab-fs-amount-val">2400 DM</strong></span>
+            <input id="lab-fs-amount" type="range" min="500" max="15000" step="100" value="2400" />
+          </label>
+          <label class="control-field">
+            <span class="control-field-head"><span>Installment Burden (1–4)</span><strong id="lab-fs-rate-val">2 / 4</strong></span>
+            <input id="lab-fs-rate" type="range" min="1" max="4" step="1" value="2" />
+          </label>
+          <label class="control-field">
+            <span>Savings Tier</span>
+            <select id="lab-fs-savings" style="padding:0.45rem;border-radius:6px;background:var(--bg-surface-2);color:var(--text-primary);border:1px solid var(--border-subtle);">
+              <option value="low">Low</option>
+              <option value="moderate" selected>Moderate</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+          <label class="control-field">
+            <span class="control-field-head"><span>Existing credits</span><strong id="lab-fs-credits-val">1</strong></span>
+            <input id="lab-fs-credits" type="range" min="1" max="4" step="1" value="1" />
+          </label>
+          <label class="control-field">
+            <span>Comparison Group (Audited, Excluded from Explanations)</span>
+            <select id="lab-fs-group" style="padding:0.45rem;border-radius:6px;background:var(--bg-surface-2);color:var(--text-primary);border:1px solid var(--border-subtle);">
+              <option value="Group A" selected>Group A</option>
+              <option value="Group B">Group B</option>
+            </select>
+          </label>
+
+          <button type="button" id="lab-fs-reset" class="btn btn-secondary btn-compact">Reset</button>
+        </div>
+      </section>
+    )}
+
+    {entry.interactiveKind === 'workbench' && (
+      <section class="surface-card workbench-lab-shell" aria-label="Engineering Workbench module inspector">
+        <div class="workbench-top-controls">
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+            <button type="button" class="filter-btn is-active" data-wb-tab="cursorly" aria-pressed="true">Cursorly</button>
+            <button type="button" class="filter-btn" data-wb-tab="compass" aria-pressed="false">CompassLink</button>
+            <button type="button" class="filter-btn" data-wb-tab="fairscore" aria-pressed="false">FairScore</button>
+          </div>
+          <span id="lab-wb-active-module" class="tech-tag tech-tag--accent">Active: Cursorly</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+          <span id="lab-wb-file" class="tech-tag"></span>
+          <span id="lab-wb-channel" class="tech-tag"></span>
+          <span id="lab-wb-state" class="tech-tag"></span>
+        </div>
+        <div id="lab-wb-nodes" class="wb-pipeline" role="group" aria-label="Module pipeline stages"></div>
+        <div class="workbench-code-scroll" tabindex="0" aria-label="Module source code snippet">
+          <pre class="workbench-pre"><code id="lab-wb-code"></code></pre>
+        </div>
+        <div class="workbench-top-controls">
+          <p id="lab-wb-stage-note" class="lab-caption" aria-live="polite"></p>
+          <a id="lab-wb-repo" class="btn btn-secondary btn-compact" href="https://github.com/mhsatgit/cursorly">View module source</a>
+        </div>
+      </section>
+    )}
+
+    {entry.interactiveKind === 'smartwatch' && (
+      <section class="surface-card watch-lab" aria-label="Smartwatch UI Replica screen explorer">
+        <figure class="screenshot-figure watch-figure">
+          <div id="lab-watch-display" class="watch-display" tabindex="0" role="group" aria-label="Watch screen. Use Left and Right arrow keys to change screens.">
+            <img
+              id="lab-watch-img"
+              class="watch-screen-img"
+              src="/assets/projects/smartwatch/watch-face.webp"
+              alt="SmartWatch live web demo woken green X watch face"
+              width="1280"
+              height="800"
+              draggable="false"
+            />
+          </div>
+          <figcaption id="lab-watch-caption" aria-live="polite">{project?.images[0]?.caption}</figcaption>
+        </figure>
+        <div class="watch-controls">
+          <div class="watch-current"><h2 id="lab-watch-name">Watch Face</h2><span id="lab-watch-index">1 / 6</span></div>
+          <div class="watch-screen-options" role="group" aria-label="Watch screens">
+            {project?.images.map((shot, idx) => (
+              <button
+                type="button"
+                class:list={['filter-btn', idx === 0 && 'is-active']}
+                data-watch-shot={shot.src}
+                data-watch-alt={shot.alt}
+                data-watch-caption={shot.caption}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+              >
+                {['Watch Face', 'App Drawer', 'Activity', 'Quick Settings', 'Sports', 'Notifications'][idx] ?? `Screen ${idx + 1}`}
+              </button>
+            ))}
+          </div>
+          <div class="lab-options">
+            <button type="button" id="lab-watch-prev" class="btn btn-secondary btn-compact">Previous</button>
+            <button type="button" id="lab-watch-next" class="btn btn-primary btn-compact">Next screen</button>
+            <button type="button" id="lab-watch-reset" class="btn btn-secondary btn-compact">Return to watch face</button>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Interactive Architecture Stage Diagram + Ordered Text Flow -->
+    {stages.length > 0 && <section class="case-section surface-card" aria-labelledby="lab-arch-heading">
+      <h2 id="lab-arch-heading" class="case-section-title">Interactive Architecture Flow</h2>
+      <div class="arch-flow-buttons" role="group" aria-label="Architecture stages">
+        {stages.map((st, idx) => (
+          <button
+            type="button"
+            class:list={['arch-node-btn', idx === 0 && 'is-active']}
+            data-arch-node-btn={idx}
+            data-arch-summary={st.summary}
+            data-arch-metric={st.metric}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            <span>STAGE 0{idx + 1} · {st.shortTag}</span>
+            <strong>{st.label}</strong>
+          </button>
+        ))}
+      </div>
+      <div class="evidence-card" style="margin-top:0.85rem;">
+        <div class="evidence-card-top">
+          <strong id="lab-arch-selected-title">{stages[0]?.label}</strong>
+          <span id="lab-arch-selected-metric" class="tech-tag">{stages[0]?.metric}</span>
+        </div>
+        <p id="lab-arch-selected-desc" class="evidence-usage">{stages[0]?.summary}</p>
+      </div>
+    </section>}
+
+    <!-- Outputs & Limitations -->
+    <section class="case-section two-col-grid" aria-label="Experiment scope and outputs">
+      <div class="surface-card" style="display:grid;gap:0.6rem;">
+        <h2 class="case-section-title" style="margin:0;">Observable Outputs</h2>
+        <ul class="bullet-list">
+          {entry.outputsSummary.map((o) => <li>{o}</li>)}
+        </ul>
+      </div>
+      <div class="surface-card" style="display:grid;gap:0.6rem;">
+        <h2 class="case-section-title" style="margin:0;">Scope &amp; Limitations</h2>
+        <p style="font-size:0.9rem;color:var(--text-secondary);">{entry.limitations}</p>
+      </div>
+    </section>
+  </article>
+
+  <script>
+    import { initLabExperiment } from '../../scripts/lab-runner';
+
+    const root = document.querySelector<HTMLElement>('[data-lab-kind]');
+    const kind = root?.getAttribute('data-lab-kind') || '';
+    const cleanup = initLabExperiment(kind);
+
+    const nodeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-arch-node-btn]'));
+    const selTitle = document.getElementById('lab-arch-selected-title');
+    const selMetric = document.getElementById('lab-arch-selected-metric');
+    const selDesc = document.getElementById('lab-arch-selected-desc');
+
+    nodeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        nodeBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        if (selTitle) selTitle.textContent = btn.querySelector('strong')?.textContent ?? '';
+        if (selMetric) selMetric.textContent = btn.getAttribute('data-arch-metric') ?? '';
+        if (selDesc) selDesc.textContent = btn.getAttribute('data-arch-summary') ?? '';
+      });
+    });
+
+    window.addEventListener('pagehide', cleanup, { once: true });
+  </script>
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+import '../styles/pages.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found (404) | Mohamed Hashin S."
+  description="The requested route could not be found. Return to the portfolio home, projects gallery, or Engineering Lab."
+  includePageStyles={true}
+>
+  <section class="container page-shell">
+    <div class="surface-card" style="max-width:640px;margin:2rem auto;display:grid;gap:1rem;">
+      <span class="page-eyebrow">HTTP 404 // ROUTE NOT FOUND</span>
+      <h1 class="page-title">That path does not exist in Portfolio V2</h1>
+      <p style="color:var(--text-secondary);">
+        The URL you opened may be an outdated bookmark or a typo. Use the destinations below to jump back to the command center, project case studies, or Engineering Lab.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+        <a href="/" class="btn btn-primary">Back to Home →</a>
+        <a href="/projects/" class="btn btn-secondary">Browse Projects</a>
+        <a href="/lab/" class="btn btn-secondary">Enter Engineering Lab</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

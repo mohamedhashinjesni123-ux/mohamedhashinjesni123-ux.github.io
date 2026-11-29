@@ -1,0 +1,83 @@
+---
+import { SITE_CONFIG } from '../data/site';
+import { PROJECTS } from '../data/projects';
+import { LAB_ENTRIES } from '../data/lab';
+import { SKILL_GROUPS } from '../data/skills';
+
+const searchItems = [
+  ...SITE_CONFIG.nav.map((item) => ({
+    title: item.label,
+    subtitle: `Navigate to ${item.label} page`,
+    kind: 'Page' as const,
+    href: item.href,
+    keywords: item.key === 'coding' ? 'coding leetcode contest rating problems solved' : item.key,
+  })),
+  ...PROJECTS.map((project) => ({
+    title: project.title,
+    subtitle: project.subtitle,
+    kind: 'Project' as const,
+    href: `/projects/${project.slug}/`,
+    keywords: `${project.domainLabel} ${project.techStack.join(' ')}`,
+  })),
+  ...LAB_ENTRIES.map((lab) => ({
+    title: lab.title,
+    subtitle: lab.subtitle,
+    kind: 'Lab' as const,
+    href: `/lab/${lab.slug}/`,
+    keywords: `${lab.categoryLabel} ${lab.controlsSummary.join(' ')}`,
+  })),
+  ...SKILL_GROUPS.map((group) => ({
+    title: group.title,
+    subtitle: group.contextTag,
+    kind: 'Skill' as const,
+    href: `/skills/#${group.id}`,
+    keywords: group.skills.map((s) => s.name).join(' '),
+  })),
+];
+---
+
+<div
+  id="command-palette"
+  class="palette-backdrop"
+  hidden
+  aria-hidden="true"
+>
+  <div
+    id="command-palette-dialog"
+    class="palette-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="command-palette-label"
+  >
+    <div class="palette-header">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <label id="command-palette-label" for="command-palette-input" class="sr-only">
+        Search pages, projects, skills, and Lab experiments
+      </label>
+      <input
+        id="command-palette-input"
+        class="palette-input"
+        type="search"
+        placeholder="Search pages, projects, Lab experiments, or skills..."
+        autocomplete="off"
+      />
+      <button type="button" id="command-palette-close" class="palette-kbd" aria-label="Close search">
+        ESC
+      </button>
+    </div>
+
+    <div id="command-palette-status" class="sr-only" aria-live="polite"></div>
+
+    <ul id="command-palette-results" class="palette-results" role="listbox" aria-label="Search results"></ul>
+
+    <div class="palette-footer">
+      <span>Use ↑ ↓ and Enter to navigate</span>
+      <span>Ctrl/⌘ + K</span>
+    </div>
+  </div>
+</div>
+
+<script id="command-palette-data" type="application/json" set:html={JSON.stringify(searchItems)} />

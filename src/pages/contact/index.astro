@@ -1,0 +1,122 @@
+---
+import '../../styles/pages.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../../data/site';
+---
+
+<BaseLayout
+  title="Contact | Mohamed Hashin S."
+  description="Public contact links, copyable email address, GitHub, LinkedIn, and downloadable PDF resume for Mohamed Hashin S."
+  activeNav="contact"
+  includePageStyles={true}
+>
+  <div class="container page-shell">
+    <header class="page-header compact-page-header">
+      <span class="page-eyebrow">06 / CONTACT &amp; RESUME</span>
+      <h1 class="page-title">Let&rsquo;s Build Something Meaningful</h1>
+      <p class="page-lead">
+        Open to software engineering internships, applied AI collaborations, and systems engineering conversations.
+      </p>
+    </header>
+
+    <div class="two-col-grid">
+      <section class="surface-card" style="display:grid;gap:1rem;" aria-labelledby="direct-email-heading">
+        <h2 id="direct-email-heading" class="case-section-title" style="margin:0;">Direct Email &amp; Résumé</h2>
+        <p style="font-size:0.92rem;color:var(--text-secondary);">
+          Reach out directly via email or download the latest PDF résumé. You can select or copy the address below if your device does not launch an email client automatically.
+        </p>
+
+        <div class="evidence-card">
+          <span class="evidence-kind-pill">PUBLIC EMAIL ADDRESS (SELECTABLE)</span>
+          <strong class="selectable-email">{SITE_CONFIG.owner.email}</strong>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+          <a
+            href={`mailto:${SITE_CONFIG.owner.email}?subject=${encodeURIComponent('Connecting via Portfolio')}`}
+            class="btn btn-primary"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Email me</span>
+          </a>
+          <a
+            href={SITE_CONFIG.owner.resumeUrl}
+            download={SITE_CONFIG.owner.resumeFilename}
+            class="btn btn-secondary"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+            <span>Download résumé (PDF)</span>
+          </a>
+          <button
+            type="button"
+            id="copy-email-btn"
+            class="btn btn-secondary"
+            data-tooltip="Copy email address"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span>Copy email</span>
+          </button>
+        </div>
+
+        <p id="copy-email-status" class="tech-tag" role="status" aria-live="polite" style="justify-self:start;">
+          Ready to copy {SITE_CONFIG.owner.email}
+        </p>
+      </section>
+
+      <section class="surface-card" style="display:grid;gap:0.9rem;" aria-labelledby="profiles-heading">
+        <h2 id="profiles-heading" class="case-section-title" style="margin:0;">Verified Public Profiles</h2>
+
+        <a
+          href={SITE_CONFIG.owner.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="evidence-card interactive-card contact-profile-card"
+        >
+          <div class="evidence-card-top">
+            <span class="contact-profile-label">
+              <span class="contact-profile-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.6-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+              </span>
+              <span class="evidence-kind-pill">GITHUB</span>
+            </span>
+            <span class="evidence-link">Open GitHub Profile <span class="btn-arrow" aria-hidden="true">↗</span></span>
+          </div>
+          <strong>{SITE_CONFIG.owner.githubHandle}</strong>
+          <p class="evidence-usage">Source repositories for Cursorly, CompassLink, FairScore, and Smartwatch UI Replica.</p>
+        </a>
+
+        <a
+          href={SITE_CONFIG.owner.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="evidence-card interactive-card contact-profile-card"
+        >
+          <div class="evidence-card-top">
+            <span class="contact-profile-label">
+              <span class="contact-profile-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+              </span>
+              <span class="evidence-kind-pill">LINKEDIN</span>
+            </span>
+            <span class="evidence-link">Open LinkedIn Profile <span class="btn-arrow" aria-hidden="true">↗</span></span>
+          </div>
+          <strong>{SITE_CONFIG.owner.linkedinHandle}</strong>
+          <p class="evidence-usage">Academic background, credentials, and software engineering updates.</p>
+        </a>
+      </section>
+    </div>
+  </div>
+
+  <script id="contact-email-data" type="application/json" set:html={JSON.stringify(SITE_CONFIG.owner.email)} />
+  <script>
+    import { initContactCopy } from '../../scripts/contact-copy';
+    const el = document.getElementById('contact-email-data');
+    if (el?.textContent) {
+      try {
+        initContactCopy(JSON.parse(el.textContent) as string);
+      } catch {
+        // Fallback mailto remains active
+      }
+    }
+  </script>
+</BaseLayout>

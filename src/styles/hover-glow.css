@@ -1,0 +1,50 @@
+.pointer-glow {
+  --edge-light: #ff8989;
+  --edge-red: #ef4444;
+  --halo-red: rgb(239 68 68 / 55%);
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+:root[data-theme='light'] .pointer-glow {
+  --edge-light: #d51f2c;
+  --edge-red: #bd1c28;
+  --halo-red: rgb(204 31 44 / 38%);
+}
+
+.pointer-glow.is-visible { opacity: 1; }
+
+.pointer-glow::before {
+  --glow-mask: radial-gradient(
+    circle calc(var(--glow-spread) + 14px) at calc(var(--glow-x) + 25px) calc(var(--glow-y) + 25px),
+    #000 12%, rgb(0 0 0 / 60%) 62%, transparent
+  );
+  --glow-mask-size: calc(100% + 48px) calc(100% + 48px);
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  /* Outer shadows keep the screenshot and the rest of the frame's content clear. */
+  box-shadow: 0 0 0 1px var(--edge-light), 0 0 3px 1px var(--edge-red), 0 0 16px 1px var(--halo-red);
+  mask-image: var(--glow-mask);
+  mask-size: var(--glow-mask-size);
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-clip: no-clip;
+}
+
+.pointer-glow.is-media::before {
+  mask-image: var(--glow-mask), linear-gradient(#000 0 0);
+  mask-size: var(--glow-mask-size), calc(100% - 1px) calc(100% - 1px);
+  mask-composite: subtract;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pointer-glow { transition: none; }
+}

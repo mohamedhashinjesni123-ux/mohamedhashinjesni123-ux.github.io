@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "platform": "LeetCode",
+  "profileUrl": "https://leetcode.com/u/mohamed_hashin_s/",
+  "username": "mohamed_hashin_s",
+  "status": "fresh",
+  "statusReason": "Synced from the public LeetCode profile.",
+  "updatedAt": "2026-11-29T08:40:15.704Z",
+  "metrics": {
+    "totalSolved": 480,
+    "easySolved": 269,
+    "mediumSolved": 191,
+    "hardSolved": 20,
+    "contestRating": 1495,
+    "peakContestRating": 1658,
+    "contestsAttended": 37,
+    "globalRanking": 411869,
+    "topPercentage": 46.49
+  },
+  "contestHistory": [
+    {
+      "title": "Weekly Contest 468",
+      "date": "2025-09-21",
+      "rating": 1515,
+      "ranking": 12003
+    },
+    {
+      "title": "Weekly Contest 469",
+      "date": "2025-09-28",
+      "rating": 1468,
+      "ranking": 18640
+    },
+    {
+      "title": "Weekly Contest 474",
+      "date": "2025-11-02",
+      "rating": 1427,
+      "ranking": 20158
+    },
+    {
+      "title": "Weekly Contest 475",
+      "date": "2025-11-09",
+      "rating": 1440,
+      "ranking": 11054
+    },
+    {
+      "title": "Weekly Contest 476",
+      "date": "2025-11-16",
+      "rating": 1425,
+      "ranking": 16103
+    },
+    {
+      "title": "Weekly Contest 488",
+      "date": "2026-02-08",
+      "rating": 1432,
+      "ranking": 17724
+    },
+    {
+      "title": "Weekly Contest 489",
+      "date": "2026-02-15",
+      "rating": 1428,
+      "ranking": 20262
+    },
+    {
+      "title": "Weekly Contest 490",
+      "date": "2026-02-22",
+      "rating": 1460,
+      "ranking": 10680
+    },
+    {
+      "title": "Weekly Contest 491",
+      "date": "2026-03-01",
+      "rating": 1449,
+      "ranking": 21633
+    },
+    {
+      "title": "Weekly Contest 492",
+      "date": "2026-03-08",
+      "rating": 1473,
+      "ranking": 12085
+    },
+    {
+      "title": "Weekly Contest 497",
+      "date": "2026-04-12",
+      "rating": 1447,
+      "ranking": 23216
+    },
+    {
+      "title": "Weekly Contest 501",
+      "date": "2026-05-10",
+      "rating": 1475,
+      "ranking": 7511
+    },
+    {
+      "title": "Weekly Contest 503",
+      "date": "2026-05-24",
+      "rating": 1476,
+      "ranking": 12158
+    },
+    {
+      "title": "Weekly Contest 504",
+      "date": "2026-05-31",
+      "rating": 1444,
+      "ranking": 18975
+    },
+    {
+      "title": "Biweekly Contest 185",
+      "date": "2026-06-20",
+      "rating": 1419,
+      "ranking": 18018
+    },
+    {
+      "title": "Weekly Contest 507",
+      "date": "2026-06-21",
+      "rating": 1414,
+      "ranking": 14772
+    },
+    {
+      "title": "Weekly Contest 508",
+      "date": "2026-06-28",
+      "rating": 1459,
+      "ranking": 6215
+    },
+    {
+      "title": "Weekly Contest 509",
+      "date": "2026-07-05",
+      "rating": 1431,
+      "ranking": 19239
+    },
+    {
+      "title": "Weekly Contest 510",
+      "date": "2026-07-12",
+      "rating": 1462,
+      "ranking": 7591
+    },
+    {
+      "title": "Biweekly Contest 187",
+      "date": "2026-07-18",
+      "rating": 1469,
+      "ranking": 10653
+    },
+    {
+      "title": "Weekly Contest 511",
+      "date": "2026-07-19",
+      "rating": 1496,
+      "ranking": 7224
+    },
+    {
+      "title": "Weekly Contest 512",
+      "date": "2026-07-26",
+      "rating": 1495,
+      "ranking": 12574
+    },
+    {
+      "title": "Weekly Contest 513",
+      "date": "2026-08-02",
+      "rating": 1483,
+      "ranking": 14192
+    },
+    {
+      "title": "Weekly Contest 514",
+      "date": "2026-08-09",
+      "rating": 1594,
+      "ranking": 647
+    },
+    {
+      "title": "Biweekly Contest 189",
+      "date": "2026-08-15",
+      "rating": 1607,
+      "ranking": 7224
+    },
+    {
+      "title": "Weekly Contest 515",
+      "date": "2026-08-16",
+      "rating": 1610,
+      "ranking": 8722
+    },
+    {
+      "title": "Weekly Contest 517",
+      "date": "2026-08-30",
+      "rating": 1613,
+      "ranking": 7457
+    },
+    {
+      "title": "Weekly Contest 518",
+      "date": "2026-09-06",
+      "rating": 1592,
+      "ranking": 13017
+    },
+    {
+      "title": "Weekly Contest 519",
+      "date": "2026-09-13",
+      "rating": 1658,
+      "ranking": 1437
+    },
+    {
+      "title": "Weekly Contest 520",
+      "date": "2026-09-20",
+      "rating": 1620,
+      "ranking": 15631
+    },
+    {
+      "title": "Biweekly Contest 192",
+      "date": "2026-09-26",
+      "rating": 1579,
+      "ranking": 15183
+    },
+    {
+      "title": "Weekly Contest 521",
+      "date": "2026-09-27",
+      "rating": 1549,
+      "ranking": 15407
+    },
+    {
+      "title": "Weekly Contest 522",
+      "date": "2026-10-04",
+      "rating": 1513,
+      "ranking": 18009
+    },
+    {
+      "title": "Weekly Contest 523",
+      "date": "2026-10-11",
+      "rating": 1482,
+      "ranking": 16479
+    },
+    {
+      "title": "Weekly Contest 524",
+      "date": "2026-10-18",
+      "rating": 1449,
+      "ranking": 14140
+    },
+    {
+      "title": "Weekly Contest 528",
+      "date": "2026-11-15",
+      "rating": 1530,
+      "ranking": 1244
+    },
+    {
+      "title": "Weekly Contest 529",
+      "date": "2026-11-22",
+      "rating": 1495,
+      "ranking": 11691
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+---
+import '../../styles/pages.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PROJECTS } from '../../data/projects';
+---
+
+<BaseLayout
+  title="Projects | Mohamed Hashin S."
+  description="Verified software engineering case studies across mobile-to-PC systems, explainable AI, distributed simulation, and frontend architecture."
+  activeNav="projects"
+  includePageStyles={true}
+>
+  <div class="container page-shell">
+    <header class="page-header compact-page-header">
+      <span class="page-eyebrow">01 / ENGINEERING PROJECTS</span>
+      <h1 class="page-title">Systems, Applied AI &amp; Product Builds</h1>
+      <p class="page-lead">
+        Inspect architecture, engineering trade-offs, and testing evidence across each build.
+      </p>
+    </header>
+
+    <div class="filter-bar">
+      <div class="filter-group" role="group" aria-label="Filter projects by category">
+        <button type="button" class="filter-btn is-active" data-filter-cat="all" aria-pressed="true">
+          All Projects ({PROJECTS.length})
+        </button>
+        <button type="button" class="filter-btn" data-filter-cat="systems" aria-pressed="false">
+          Systems
+        </button>
+        <button type="button" class="filter-btn" data-filter-cat="mobile" aria-pressed="false">
+          Mobile
+        </button>
+        <button type="button" class="filter-btn" data-filter-cat="ai-ml" aria-pressed="false">
+          AI / ML
+        </button>
+        <button type="button" class="filter-btn" data-filter-cat="frontend" aria-pressed="false">
+          Frontend
+        </button>
+      </div>
+      <span id="projects-filter-count" class="filter-count" aria-live="polite">
+        Showing {PROJECTS.length} of {PROJECTS.length} projects
+      </span>
+    </div>
+
+    <div class="projects-gallery-grid">
+      {
+        PROJECTS.map((project) => {
+          const isMobileThumb = project.id === 'cursorly';
+          return (
+            <article
+              class="surface-card gallery-card interactive-card"
+              data-project-categories={project.categories.join(',')}
+            >
+              <div class="gallery-card-top">
+                {project.images[0] && (
+                  <a
+                    href={`/projects/${project.slug}/`}
+                    class:list={['gallery-thumb', isMobileThumb && 'gallery-thumb--mobile']}
+                    aria-label={`Open ${project.title} case study`}
+                  >
+                    <img
+                      src={project.images[0].src}
+                      alt={project.images[0].alt}
+                      width={project.images[0].width}
+                      height={project.images[0].height}
+                      loading="lazy"
+                    />
+                  </a>
+                )}
+
+                <div class="gallery-head-row">
+                  <div class="gallery-title-wrap">
+                    <span class="card-badge-icon gallery-proj-icon" aria-hidden="true">
+                      {project.id === 'compasslink' && (
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                      )}
+                      {project.id === 'cursorly' && (
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4l7 16 2.5-6.5L20 11 4 4z"/></svg>
+                      )}
+                      {project.id === 'fairscore' && (
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-2.5 6h5L5 7z"/><path d="M19 7l-2.5 6h5L19 7z"/><path d="M8 21h8"/></svg>
+                      )}
+                      {project.id === 'orbit' && (
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 22a10 10 0 0 1-10-10"/></svg>
+                      )}
+                      {project.id === 'smartwatch' && (
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="12" height="14" rx="3"/><path d="M9 2h6M9 22h6"/></svg>
+                      )}
+                    </span>
+                    <div>
+                      <h2 class="gallery-card-title">
+                        <a href={`/projects/${project.slug}/`}>{project.title}</a>
+                      </h2>
+                      <p class="gallery-card-role">{project.role}</p>
+                    </div>
+                  </div>
+
+                  <a href={`/projects/${project.slug}/`} class="btn btn-primary btn-compact btn-glow gallery-primary-cta">
+                    <span>Case study</span>
+                    <span class="btn-arrow" aria-hidden="true">→</span>
+                  </a>
+                </div>
+
+                <p class="gallery-outcome">{project.outcome}</p>
+              </div>
+
+              <div class="gallery-card-foot">
+                <div class="tag-row" aria-label={`Engineering cue and stack for ${project.title}`}>
+                  <span class="tech-tag tech-tag--accent">{project.domainLabel}</span>
+                  {project.techStack.slice(0, 4).map((tech) => (
+                    <span class="tech-tag">{tech}</span>
+                  ))}
+                </div>
+
+                <div class="gallery-secondary-links">
+                  {project.labSlug && (
+                    <a
+                      href={`/lab/${project.labSlug}/`}
+                      class="icon-btn icon-btn--glow"
+                      aria-label={`Open ${project.title} in Engineering Lab`}
+                      data-tooltip="Open in Lab"
+                    >
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M10 2v7.31" />
+                        <path d="M14 9.3V2" />
+                        <path d="M8.5 2h7" />
+                        <path d="M14 9.3a6.5 6.5 0 1 1-4 0" />
+                      </svg>
+                    </a>
+                  )}
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="icon-btn icon-btn--glow"
+                      aria-label={`View ${project.title} source on GitHub`}
+                      data-tooltip="View source on GitHub"
+                    >
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.6-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z" />
+                      </svg>
+                    </a>
+                  )}
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="icon-btn icon-btn--glow"
+                      aria-label={`Open ${project.title} live deployment`}
+                      data-tooltip="Open Live Deployment"
+                    >
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M2 12h20" />
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                      </svg>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <div id="projects-empty-state" class="empty-state" hidden>
+      <p>No projects match the selected category filter.</p>
+      <button type="button" id="projects-filter-reset" class="btn btn-primary btn-compact">
+        Reset Filter to All
+      </button>
+    </div>
+  </div>
+
+  <script>
+    import { initProjectsFilter } from '../../scripts/projects-filter';
+    initProjectsFilter();
+  </script>
+</BaseLayout>

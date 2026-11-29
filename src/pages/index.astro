@@ -1,0 +1,137 @@
+---
+import '../styles/home.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SystemOverview from '../components/SystemOverview.astro';
+import IsometricStack from '../components/IsometricStack.astro';
+import FeaturedProjects from '../components/FeaturedProjects.astro';
+import HomeDestinations from '../components/HomeDestinations.astro';
+import { SITE_CONFIG } from '../data/site';
+import { FEATURED_HOME_PROJECTS } from '../data/projects';
+
+const overviewData = Object.fromEntries(
+  FEATURED_HOME_PROJECTS.map((project) => [
+    project.id,
+    {
+      id: project.id,
+      title: project.title,
+      subtitle: project.subtitle,
+      caseStudyHref: `/projects/${project.slug}/`,
+      labHref: project.labSlug ? `/lab/${project.labSlug}/` : '/lab/',
+      repoUrl: project.repoUrl || SITE_CONFIG.owner.githubUrl,
+      diagramSummary: project.architectureSummary,
+      stages: project.stages.map((stage) => ({
+        id: stage.id,
+        label: stage.label,
+        summary: stage.summary,
+        metric: stage.metric,
+      })),
+    },
+  ])
+);
+---
+
+<BaseLayout
+  title={SITE_CONFIG.meta.defaultTitle}
+  description={SITE_CONFIG.meta.defaultDescription}
+  activeNav="home"
+  includeHomeStyles={true}
+>
+  <div class="container home-shell">
+    <div id="legacy-route-banner" class="legacy-banner" hidden>
+      <span>Looking for a section from the previous single-page portfolio?</span>
+      <a id="legacy-route-link" href="/projects/" class="btn btn-secondary btn-compact">Continue →</a>
+    </div>
+
+    <!-- Three-Region Engineering Command Center Hero -->
+    <section class="hero-command-grid" aria-labelledby="hero-owner-name">
+      <!-- Region 1: Identity & Actions -->
+      <div class="hero-identity">
+        <div class="identity-pill">
+          <span class="identity-pill-dot" aria-hidden="true"></span>
+          <span>CSE Undergraduate · Software Engineer</span>
+        </div>
+
+        <h1 id="hero-owner-name" class="hero-name">
+          Mohamed Hashin S<span class="hero-terminal-dot">.</span>
+        </h1>
+
+        <p class="hero-role">{SITE_CONFIG.owner.roleLine}</p>
+
+        <p class="hero-bio">{SITE_CONFIG.owner.intro}</p>
+
+        <div class="hero-actions">
+          <a href="/projects/" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polygon points="6 3 20 12 6 21 6 3" />
+            </svg>
+            <span>Explore my work</span>
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <a
+            href={SITE_CONFIG.owner.resumeUrl}
+            download={SITE_CONFIG.owner.resumeFilename}
+            class="btn btn-secondary"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <path d="M12 18v-6" />
+              <path d="m9 15 3 3 3-3" />
+            </svg>
+            <span>Resume</span>
+          </a>
+        </div>
+
+        <div class="hero-disciplines" aria-label="Core engineering disciplines">
+          <span class="discipline-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>Systems</span>
+          </span>
+          <span class="discipline-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>
+            <span>Mobile</span>
+          </span>
+          <span class="discipline-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+            <span>AI/ML</span>
+          </span>
+          <span class="discipline-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg>
+            <span>Full-Stack</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Region 2: Unified System Overview Card -->
+      <SystemOverview />
+
+      <!-- Region 3: Decorative Three-Layer Isometric Stack -->
+      <IsometricStack />
+    </section>
+
+    <div class="command-divider" aria-hidden="true"></div>
+
+    <FeaturedProjects />
+
+    <HomeDestinations />
+  </div>
+
+  <script id="home-overview-data" type="application/json" set:html={JSON.stringify(overviewData)} />
+
+  <script>
+    import { initHomeOverview, type OverviewProjectId, type OverviewProjectSpec } from '../scripts/home-overview';
+    import { initLegacyFragmentRecovery } from '../scripts/legacy-anchors';
+
+    const dataEl = document.getElementById('home-overview-data');
+    if (dataEl?.textContent) {
+      try {
+        const specs = JSON.parse(dataEl.textContent) as Record<OverviewProjectId, OverviewProjectSpec>;
+        initHomeOverview(specs);
+      } catch {
+        // Keep static About state if parsing fails
+      }
+    }
+    initLegacyFragmentRecovery();
+  </script>
+</BaseLayout>

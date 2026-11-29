@@ -1,0 +1,101 @@
+---
+import { SITE_CONFIG } from '../data/site';
+---
+
+<section
+  id="system-overview-panel"
+  class="overview-frame"
+  data-overview-state="about"
+  data-mobile-details="collapsed"
+  aria-labelledby="system-overview-heading"
+>
+  <div class="overview-topbar">
+    <div class="overview-title-group">
+      <span class="overview-status-dot" aria-hidden="true"></span>
+      <h2 id="system-overview-heading" class="overview-heading" tabindex="-1">
+        SYSTEM OVERVIEW
+      </h2>
+    </div>
+    <span class="overview-subheading">Engineering Command Center</span>
+  </div>
+
+  <div id="overview-live-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Default State: About & Portrait Frame -->
+  <div id="overview-about-view" class="overview-about-view">
+    <div class="portrait-frame">
+      <img
+        src="/assets/images/portrait.jpg"
+        alt="Portrait of Mohamed Hashin S."
+        width="450"
+        height="600"
+        class="portrait-img"
+      />
+    </div>
+
+    <div class="about-panel-copy">
+      <span class="about-panel-kicker">About · {SITE_CONFIG.owner.education.institution}</span>
+      <h3 class="about-panel-title">Building from hardware sensors to explainable models</h3>
+      <p class="about-panel-text">{SITE_CONFIG.owner.extendedBio[0]}</p>
+      <div class="about-panel-meta">
+        <span class="about-meta-chip">{SITE_CONFIG.owner.education.degree}</span>
+        <span class="about-meta-chip">CGPA {SITE_CONFIG.owner.education.cgpa}</span>
+        <span class="about-meta-chip">VIT Parallax Runner-Up</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Selected Project Overview State -->
+  <div id="overview-project-view" class="overview-project-view" hidden>
+    <div class="overview-project-banner">
+      <div class="overview-project-title-wrap">
+        <h3 id="overview-project-title">CompassLink</h3>
+        <span id="overview-project-subtitle">Smartphone Motion &amp; Controller Bridge</span>
+      </div>
+      <div class="overview-project-actions">
+        <a id="overview-case-link" href="/projects/compasslink/" class="overview-mini-link">
+          Case Study →
+        </a>
+        <a id="overview-lab-link" href="/lab/compasslink-motion/" class="overview-mini-link">
+          Open in Lab →
+        </a>
+        <button type="button" id="overview-back-btn" class="overview-back-btn">
+          ← Back to About
+        </button>
+      </div>
+    </div>
+
+    <div class="overview-body-columns">
+      <div
+        id="overview-stage-list"
+        class="overview-stage-list overview-secondary-mobile"
+        role="group"
+        aria-label="System architecture stages"
+      ></div>
+
+      <div id="overview-visual-host" class="overview-visual-host"></div>
+
+      <div id="overview-telemetry-host" class="overview-telemetry-host overview-secondary-mobile"></div>
+    </div>
+
+    <div class="overview-mobile-toggle-row">
+      <button
+        type="button"
+        id="overview-details-toggle"
+        class="overview-mini-link"
+        aria-expanded="false"
+      >
+        Show details
+      </button>
+    </div>
+
+    <div class="overview-stage-footnote overview-secondary-mobile">
+      <div>
+        <strong id="overview-stage-detail-title">Stage</strong>:
+        <span id="overview-stage-detail-text">Select a stage to inspect data flow.</span>
+      </div>
+      <span id="overview-stage-detail-metric" class="overview-stage-metric"></span>
+    </div>
+    <p id="overview-diagram-summary" class="sr-only"></p>
+  </div>
+</section>
