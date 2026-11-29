@@ -2,6 +2,8 @@
 
 Multi-page software engineering portfolio built with **Astro (static output)**, **TypeScript**, and **custom CSS**, designed as an Engineering Command Center with interactive browser simulations and verifiable project case studies.
 
+Site source lives in `src/`. Images, icons, and downloads live in `public/assets/`. Astro copies `public/` into `dist/`, so the public URLs start with `/assets/`.
+
 ## Site Structure
 
 | Route | Purpose |
