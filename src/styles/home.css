@@ -713,13 +713,15 @@
 
 .iso-stack {
   --iso-cycle-duration: 4.6s;
-  width: 170px;
-  height: 235px;
+  width: clamp(120px, 15vw, 170px);
+  max-width: 100%;
+  aspect-ratio: 170 / 235;
   position: relative;
   transition: filter 220ms ease;
 }
 
 .iso-stack svg {
+  display: block;
   width: 100%;
   height: 100%;
   overflow: visible;
@@ -741,11 +743,11 @@
 @media (prefers-reduced-motion: no-preference) {
   .iso-layer-bot,
   .iso-layer-top {
-    animation: iso-layer-cycle var(--iso-cycle-duration) ease-in-out both;
+    animation: iso-layer-cycle var(--iso-cycle-duration) ease-in-out infinite;
   }
 
   .iso-layer-icon {
-    animation: iso-layer-icon-cycle var(--iso-cycle-duration) ease-in-out both;
+    animation: iso-layer-icon-cycle var(--iso-cycle-duration) ease-in-out infinite;
   }
 }
 
@@ -1076,11 +1078,7 @@
 /* ==================== RESPONSIVE BREAKPOINTS ==================== */
 @media (max-width: 1200px) {
   .hero-command-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-  }
-
-  .hero-stack-region {
-    display: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr) minmax(120px, 0.48fr);
   }
 
   .featured-grid {
@@ -1090,7 +1088,11 @@
 
 @media (max-width: 960px) {
   .hero-command-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .hero-identity {
+    grid-column: 1 / -1;
   }
 
   .overview-body-columns {
@@ -1107,6 +1109,12 @@
 
   .lab-tiles-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-command-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
