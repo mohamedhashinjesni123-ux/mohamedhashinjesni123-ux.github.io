@@ -24,7 +24,7 @@ const ROUTES = [
   '/contact/',
 ];
 
-test.describe('Portfolio V2 static routes & assets', () => {
+test.describe('Portfolio static routes & assets', () => {
   for (const route of ROUTES) {
     test(`loads and reloads ${route} with zero console/page errors`, async ({ page }) => {
       const errors: string[] = [];

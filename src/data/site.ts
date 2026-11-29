@@ -11,7 +11,7 @@ export const SITE_CONFIG = {
     shortName: 'Hashin',
     roleLine: 'CSE Undergraduate & Software Engineer',
     badges: ['CSE Undergraduate', 'Software Engineer'],
-    portfolioSubtitle: 'Software Engineering Portfolio V2',
+    portfolioSubtitle: 'Portfolio',
     intro:
       'I build reliable, user-focused software at the intersection of mobile, systems, and AI — turning ideas into practical, impactful applications through clean design, solid engineering, and a curious, experimental mindset.',
     extendedBio: [
@@ -41,7 +41,7 @@ export const SITE_CONFIG = {
     },
   },
   meta: {
-    defaultTitle: 'Mohamed Hashin S. | Software Engineering Portfolio V2',
+    defaultTitle: 'Mohamed Hashin S. | Portfolio',
     defaultDescription:
       'Engineering portfolio of Mohamed Hashin S., a CSE undergraduate building mobile-to-PC systems, explainable AI tools, and interactive browser simulations.',
     ogImage: '/assets/images/og-preview.svg',

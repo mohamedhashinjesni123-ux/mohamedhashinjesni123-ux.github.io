@@ -1,9 +1,8 @@
 {
-  "name": "portfolio-v2",
+  "name": "portfolio",
   "type": "module",
-  "version": "2.0.0",
   "private": true,
-  "description": "Mohamed Hashin S. — Software Engineering Portfolio V2 built with Astro, TypeScript, and custom CSS.",
+  "description": "Mohamed Hashin S. — Portfolio built with Astro, TypeScript, and custom CSS.",
   "engines": {
     "node": "^22.23.4 || ^24.0.0 || >=26.0.0"
   },

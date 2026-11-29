@@ -1,4 +1,4 @@
-# Mohamed Hashin S. — Software Engineering Portfolio
+# Mohamed Hashin S. — Portfolio
 
 Multi-page software engineering portfolio built with **Astro (static output)**, **TypeScript**, and **custom CSS**, designed as an Engineering Command Center with interactive browser simulations and verifiable project case studies.
 
