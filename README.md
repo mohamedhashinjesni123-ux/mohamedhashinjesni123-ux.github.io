@@ -33,6 +33,14 @@ npm run test:e2e       # Run Playwright E2E + axe-core WCAG 2.2 AA tests against
 
 The Pages workflow is scheduled hourly and also runs on pushes to `main` or on manual dispatch. It fetches the public `mohamed_hashin_s` LeetCode profile before building. The homepage and coding dashboard use the same data, and the dashboard displays the timestamp of the last successful sync.
 
+### Repo Conflicts - Github Pages(used routes for portfolio):
+
+| Reserved | Reserved | Reserved |
+|----------|----------|----------|
+| projects | skills   | journey  |
+| coding   | lab      | contact  |
+| assets   | _astro   |          |
+
 ```bash
 npm run refresh:coding  # Refresh the profile locally before building
 ```
