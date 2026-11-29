@@ -1,0 +1,70 @@
+:where(a[href], button, summary, select, input[type='range'], [role='button'], [role='tab']) {
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+summary {
+  cursor: pointer;
+}
+
+:is(.filter-btn, .skill-chip-btn, .arch-node-btn, .overview-stage-btn, .mini-pill, .preview-system-btn, .lab-tile) {
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where(a[href]:not(
+    .btn, .icon-btn, .nav-item, .mobile-nav-link, .brand-link, .gallery-thumb,
+    .overview-mini-link, .lab-tile, .case-jump-pill, .contact-profile-card, .palette-item
+  )):hover {
+    color: var(--accent-red-soft);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  :where(
+    button:not(.btn, .icon-btn), summary, select, input[type='range'], [role='button'], [role='tab']
+  ):where(:not(:disabled, [aria-disabled='true'])):hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 0 0 1px var(--glow-red-mid);
+  }
+
+  .mobile-nav-link:hover,
+  :is(.arch-node-btn, .overview-stage-btn, .mini-pill):where(:not(.is-active)):hover {
+    color: var(--text-primary);
+    border-color: var(--border-hover);
+    background-color: var(--bg-elevated);
+  }
+
+  .brand-link:hover .brand-name {
+    color: var(--accent-red-soft);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.filter-btn, .skill-chip-btn, .arch-node-btn, .overview-stage-btn, .mini-pill, .preview-system-btn, .lab-tile):hover {
+    transition-delay: 80ms;
+  }
+}
+
+html[data-theme] :is(
+  a[href], button, summary, select, [role='button'], [role='tab'],
+  input:is([type='button'], [type='submit'], [type='reset'], [type='checkbox'], [type='radio'], [type='range'])
+):where(:not(:disabled, [aria-disabled='true'])):is(:active, .is-press-flashing) {
+  box-shadow: 0 0 0 1px #ef4444, 0 0 12px rgb(239 68 68 / 84%), 0 0 24px rgb(220 38 38 / 54%);
+  transition-delay: 0ms;
+  transition-duration: 0ms;
+}
+
+html[data-theme] :is(
+  .btn, .icon-btn, .nav-item, .mobile-nav-link, .filter-btn, .skill-chip-btn, .arch-node-btn,
+  .overview-stage-btn, .mini-pill, .preview-system-btn, .lab-tile, .case-jump-pill,
+  .overview-mini-link, .overview-back-btn
+):where(:not(:disabled, [aria-disabled='true'])):is(:active, .is-press-flashing) {
+  color: #fff;
+  background: #b91c1c;
+  border-color: #ef4444;
+}
+
+.arch-node-btn:is(:active, .is-press-flashing) span {
+  color: inherit;
+}

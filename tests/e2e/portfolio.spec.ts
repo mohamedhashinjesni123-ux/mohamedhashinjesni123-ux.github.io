@@ -71,6 +71,18 @@ test.describe('Responsive 320px/390px header, Skills placement & Workbench conta
         expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(width + 1);
       }
 
+      const socials = page.getByRole('group', { name: 'Social profiles' }).getByRole('link');
+      await expect(socials).toHaveCount(2);
+      const nameBox = await page.locator('.brand-name').boundingBox();
+      for (const social of await socials.all()) {
+        const box = await social.boundingBox();
+        if (!nameBox || !box) throw new Error('Header name or social link is missing.');
+        expect(box.x).toBeGreaterThanOrEqual(nameBox.x + nameBox.width);
+        expect(box.x + box.width).toBeLessThanOrEqual(width);
+        expect(box.y).toBeLessThanOrEqual(nameBox.y);
+        expect(box.y + box.height).toBeGreaterThanOrEqual(nameBox.y + nameBox.height);
+      }
+
       // Open mobile menu and dismiss with Escape restoring focus
       const toggle = page.locator('#mobile-nav-toggle');
       await toggle.click();
@@ -478,6 +490,68 @@ test.describe('Cursor-following surface glow', () => {
       await expect(page.locator('#portfolio-hover-glow')).not.toHaveClass(/is-visible/);
     } finally {
       await page.close();
+    }
+  });
+});
+
+test.describe('Shared control feedback', () => {
+  test('header links show a red press and still work as links', async ({ page }) => {
+    await page.goto('/');
+    const socials = page.getByRole('group', { name: 'Social profiles' });
+    const github = socials.getByRole('link', { name: 'Open GitHub profile' });
+    const linkedin = socials.getByRole('link', { name: 'Open LinkedIn profile' });
+    await expect(github).toHaveAttribute('href', 'https://github.com/mhsatgit');
+    await expect(linkedin).toHaveAttribute('href', 'https://linkedin.com/in/mohamed-hashin-s-569151384');
+    await expect(github).toHaveAttribute('target', '_blank');
+    await expect(linkedin).toHaveAttribute('target', '_blank');
+
+    await github.hover();
+    await expect(github).not.toHaveCSS('box-shadow', 'none');
+    await page.mouse.down();
+    await expect(github).toHaveCSS('background-color', 'rgb(185, 28, 28)');
+    await page.mouse.move(1, 100);
+    await page.mouse.up();
+
+    const projects = page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Projects' });
+    await projects.hover();
+    await page.mouse.down();
+    await expect(projects).toHaveCSS('background-color', 'rgb(185, 28, 28)');
+    await page.mouse.up();
+    await expect(page).toHaveURL(/\/projects\/$/);
+  });
+
+  test('filter hover waits briefly while a press gives immediate red feedback', async ({ page }) => {
+    await page.goto('/projects/');
+    const systems = page.getByRole('button', { name: 'Systems', exact: true });
+    await systems.hover();
+    await expect(systems).toHaveCSS('transition-delay', '0.08s');
+    await page.mouse.down();
+    await expect(systems).toHaveCSS('transition-delay', '0s');
+    await expect(systems).toHaveCSS('background-color', 'rgb(185, 28, 28)');
+    await expect(systems).toHaveCSS('box-shadow', /rgb\(239, 68, 68\)/);
+    await page.mouse.up();
+    await expect(systems).toHaveAttribute('aria-pressed', 'true');
+    await expect(systems).not.toHaveClass(/is-press-flashing/);
+    await expect(systems).not.toHaveCSS('background-color', 'rgb(185, 28, 28)');
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(systems).toHaveCSS('transition-delay', /^(0s, )*0s$/);
+  });
+
+  test('System Overview badges glow green in dark and light themes', async ({ page }) => {
+    await page.goto('/');
+    const badges = page.locator('#system-overview-panel .about-meta-chip');
+    await expect(badges).toHaveText([
+      'B.E. Computer Science and Engineering', 'CGPA 9.03', 'VIT Parallax Runner-Up',
+    ]);
+    for (const badge of await badges.all()) {
+      await expect(badge).toHaveCSS('color', 'rgb(34, 197, 94)');
+      await expect(badge).not.toHaveCSS('box-shadow', 'none');
+    }
+    await page.locator('#theme-toggle').click();
+    for (const badge of await badges.all()) {
+      await expect(badge).toHaveCSS('color', 'rgb(22, 101, 52)');
+      await expect(badge).not.toHaveCSS('box-shadow', 'none');
     }
   });
 });

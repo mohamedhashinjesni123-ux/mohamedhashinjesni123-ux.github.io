@@ -183,6 +183,22 @@ code {
   gap: 0.75rem;
 }
 
+.header-brand,
+.header-socials {
+  display: flex;
+  align-items: center;
+}
+
+.header-brand {
+  min-width: 0;
+  gap: 0.65rem;
+}
+
+.header-socials {
+  flex-shrink: 0;
+  gap: 0.35rem;
+}
+
 .brand-link {
   display: inline-flex;
   align-items: center;
@@ -191,6 +207,7 @@ code {
   min-width: 0;
   flex: 0 1 auto;
   overflow: hidden;
+  border-radius: var(--radius-sm);
 }
 
 .brand-icon {
@@ -262,7 +279,7 @@ code {
   font-weight: 500;
   color: var(--text-secondary);
   border: 1px solid transparent;
-  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .nav-item:hover {
@@ -371,7 +388,7 @@ code {
   border-color: var(--border-accent);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1040px) {
   .desktop-nav {
     display: none;
   }
@@ -680,15 +697,23 @@ code {
 }
 
 @media (max-width: 480px) {
+  html {
+    scroll-padding-top: 6.5rem;
+  }
+
   .brand-sub {
     display: none;
   }
 
   .header-inner {
-    gap: 0.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+    padding-block: 0.3rem;
   }
 
   .header-controls {
+    justify-self: end;
     gap: 0.35rem;
   }
 

@@ -20,8 +20,12 @@ export function initMobileNav(): void {
   });
 
   drawer.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setOpen(false));
+    link.addEventListener('click', (event) => {
+      if (!event.defaultPrevented) setOpen(false);
+    });
   });
+
+  window.addEventListener('pagehide', () => setOpen(false));
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {

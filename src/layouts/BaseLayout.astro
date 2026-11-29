@@ -2,6 +2,7 @@
 import '../styles/tokens.css';
 import '../styles/global.css';
 import '../styles/hover-glow.css';
+import '../styles/control-feedback.css';
 import { SITE_CONFIG, type NavItem } from '../data/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -94,11 +95,13 @@ const ogImageUrl = Astro.site
       import { initMobileNav } from '../scripts/mobile-nav';
       import { initTooltips } from '../scripts/tooltips';
       import { initHoverGlow } from '../scripts/hover-glow';
+      import { initControlFeedback } from '../scripts/control-feedback';
       import { initCommandPalette, type SearchIndexItem } from '../scripts/command-palette';
 
       initThemeController();
       initMobileNav();
       initTooltips();
+      initControlFeedback();
       const glow = document.getElementById('portfolio-hover-glow');
       if (glow) initHoverGlow(glow);
 

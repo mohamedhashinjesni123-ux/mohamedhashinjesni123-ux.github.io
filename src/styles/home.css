@@ -268,9 +268,10 @@
   font-size: 0.72rem;
   padding: 0.22rem 0.55rem;
   border-radius: 6px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface-2);
-  color: var(--text-secondary);
+  border: 1px solid color-mix(in srgb, var(--status-green) 55%, transparent);
+  background: color-mix(in srgb, var(--status-green) 9%, var(--bg-surface-2));
+  color: var(--status-green);
+  box-shadow: 0 0 13px -4px color-mix(in srgb, var(--status-green) 68%, transparent);
 }
 
 /* Project Selected View inside System Overview */
