@@ -10,7 +10,7 @@ export function initControlFeedback(): void {
 
   document.addEventListener('click', (event) => {
     const control = event.target instanceof Element ? event.target.closest<HTMLElement>(clickable) : null;
-    if (!control || control.matches(':disabled, [aria-disabled="true"]')) return;
+    if (!control || control.matches(':disabled, [aria-disabled="true"], [data-hover-only]')) return;
 
     window.clearTimeout(flashTimers.get(control));
     control.classList.add('is-press-flashing');

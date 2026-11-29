@@ -49,7 +49,7 @@ summary {
 html[data-theme] :is(
   a[href], button, summary, select, [role='button'], [role='tab'],
   input:is([type='button'], [type='submit'], [type='reset'], [type='checkbox'], [type='radio'], [type='range'])
-):where(:not(:disabled, [aria-disabled='true'])):is(:active, .is-press-flashing) {
+):where(:not(:disabled, [aria-disabled='true'], [data-hover-only])):is(:active, .is-press-flashing) {
   box-shadow: 0 0 0 1px #ef4444, 0 0 12px rgb(239 68 68 / 84%), 0 0 24px rgb(220 38 38 / 54%);
   transition-delay: 0ms;
   transition-duration: 0ms;
@@ -59,7 +59,7 @@ html[data-theme] :is(
   .btn, .icon-btn, .nav-item, .mobile-nav-link, .filter-btn, .skill-chip-btn, .arch-node-btn,
   .overview-stage-btn, .mini-pill, .preview-system-btn, .lab-tile, .case-jump-pill,
   .overview-mini-link, .overview-back-btn
-):where(:not(:disabled, [aria-disabled='true'])):is(:active, .is-press-flashing) {
+):where(:not(:disabled, [aria-disabled='true'], [data-hover-only])):is(:active, .is-press-flashing) {
   color: #fff;
   background: #b91c1c;
   border-color: #ef4444;

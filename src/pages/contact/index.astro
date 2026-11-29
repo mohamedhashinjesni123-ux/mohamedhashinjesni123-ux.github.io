@@ -6,65 +6,63 @@ import { SITE_CONFIG } from '../../data/site';
 
 <BaseLayout
   title="Contact | Mohamed Hashin S."
-  description="Public contact links, copyable email address, GitHub, LinkedIn, and downloadable PDF resume for Mohamed Hashin S."
+  description="Send Mohamed Hashin S. a message or reach him by email, GitHub, or LinkedIn."
   activeNav="contact"
   includePageStyles={true}
 >
   <div class="container page-shell">
     <header class="page-header compact-page-header">
-      <span class="page-eyebrow">06 / CONTACT &amp; RESUME</span>
+      <span class="page-eyebrow">06 / CONTACT</span>
       <h1 class="page-title">Let&rsquo;s Build Something Meaningful</h1>
       <p class="page-lead">
         Open to software engineering internships, applied AI collaborations, and systems engineering conversations.
       </p>
     </header>
 
-    <div class="two-col-grid">
-      <section class="surface-card" style="display:grid;gap:1rem;" aria-labelledby="direct-email-heading">
-        <h2 id="direct-email-heading" class="case-section-title" style="margin:0;">Direct Email &amp; Résumé</h2>
-        <p style="font-size:0.92rem;color:var(--text-secondary);">
-          Reach out directly via email or download the latest PDF résumé. You can select or copy the address below if your device does not launch an email client automatically.
-        </p>
+    <div class="two-col-grid contact-columns">
+      <section class="surface-card contact-panel" aria-labelledby="direct-email-heading">
+        <h2 id="direct-email-heading" class="case-section-title">Send a message</h2>
+        <form class="contact-form" action={`https://formsubmit.co/${SITE_CONFIG.owner.email}`} method="post">
+          <input type="hidden" name="_subject" value="New portfolio message" />
 
-        <div class="evidence-card">
-          <span class="evidence-kind-pill">PUBLIC EMAIL ADDRESS (SELECTABLE)</span>
-          <strong class="selectable-email">{SITE_CONFIG.owner.email}</strong>
-        </div>
+          <label class="contact-field">
+            Name
+            <input name="name" type="text" autocomplete="name" required />
+          </label>
 
-        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
-          <a
-            href={`mailto:${SITE_CONFIG.owner.email}?subject=${encodeURIComponent('Connecting via Portfolio')}`}
-            class="btn btn-primary"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            <span>Email me</span>
-          </a>
-          <a
-            href={SITE_CONFIG.owner.resumeUrl}
-            download={SITE_CONFIG.owner.resumeFilename}
-            class="btn btn-secondary"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
-            <span>Download résumé (PDF)</span>
-          </a>
-          <button
-            type="button"
-            id="copy-email-btn"
-            class="btn btn-secondary"
-            data-tooltip="Copy email address"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-            <span>Copy email</span>
-          </button>
-        </div>
+          <label class="contact-field">
+            Email
+            <input name="email" type="email" autocomplete="email" required />
+          </label>
 
-        <p id="copy-email-status" class="tech-tag" role="status" aria-live="polite" style="justify-self:start;">
-          Ready to copy {SITE_CONFIG.owner.email}
-        </p>
+          <label class="contact-field">
+            Message
+            <textarea name="message" rows="5" required></textarea>
+          </label>
+
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p class="contact-form-note">Your message is delivered via FormSubmit.</p>
+        </form>
       </section>
 
-      <section class="surface-card" style="display:grid;gap:0.9rem;" aria-labelledby="profiles-heading">
-        <h2 id="profiles-heading" class="case-section-title" style="margin:0;">Reach Me</h2>
+      <section class="surface-card contact-panel" aria-labelledby="profiles-heading">
+        <h2 id="profiles-heading" class="case-section-title">Reach Me</h2>
+
+        <a
+          href={`mailto:${SITE_CONFIG.owner.email}`}
+          class="evidence-card interactive-card contact-profile-card"
+        >
+          <div class="evidence-card-top">
+            <span class="contact-profile-label">
+              <span class="contact-profile-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <span class="evidence-kind-pill">EMAIL</span>
+            </span>
+            <span class="evidence-link">Open email app</span>
+          </div>
+          <strong>{SITE_CONFIG.owner.email}</strong>
+        </a>
 
         <a
           href={SITE_CONFIG.owner.githubUrl}
@@ -107,16 +105,51 @@ import { SITE_CONFIG } from '../../data/site';
     </div>
   </div>
 
-  <script id="contact-email-data" type="application/json" set:html={JSON.stringify(SITE_CONFIG.owner.email)} />
-  <script>
-    import { initContactCopy } from '../../scripts/contact-copy';
-    const el = document.getElementById('contact-email-data');
-    if (el?.textContent) {
-      try {
-        initContactCopy(JSON.parse(el.textContent) as string);
-      } catch {
-        // Fallback mailto remains active
-      }
-    }
-  </script>
 </BaseLayout>
+
+<style>
+  .contact-columns {
+    align-items: start;
+  }
+
+  .contact-panel,
+  .contact-form {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .contact-panel .case-section-title {
+    margin: 0;
+  }
+
+  .contact-field {
+    display: grid;
+    gap: 0.4rem;
+    font-weight: 600;
+  }
+
+  .contact-field :is(input, textarea) {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface-2);
+    color: var(--text-primary);
+    font: inherit;
+    font-weight: 400;
+  }
+
+  .contact-field textarea {
+    resize: vertical;
+  }
+
+  .contact-form .btn {
+    justify-self: start;
+  }
+
+  .contact-form-note {
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+  }
+</style>

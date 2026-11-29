@@ -1,5 +1,6 @@
 .coding-page {
   --coding-accent: #ffb755;
+  --coding-profile-yellow: #ffcc33;
   --coding-green: #54d9ae;
   --coding-red: #ff8c98;
   --coding-line: color-mix(in srgb, var(--coding-accent) 26%, var(--border-subtle));
@@ -7,6 +8,7 @@
 
 :root[data-theme='light'] .coding-page {
   --coding-accent: #93500a;
+  --coding-profile-yellow: #805a00;
   --coding-green: #08765c;
   --coding-red: #a6233b;
 }
@@ -38,6 +40,7 @@
 .coding-intro { display: grid; gap: .85rem; justify-items: start; }
 .coding-intro .page-title { font-size: clamp(2.45rem, 5.4vw, 4.8rem); line-height: 1; letter-spacing: -.065em; }
 .coding-intro .page-lead { max-width: 28rem; }
+.coding-intro .btn.coding-profile { color: var(--coding-profile-yellow); }
 .coding-source { display: inline-flex; align-items: center; gap: .6rem; color: var(--coding-accent); font: 700 .9rem var(--font-mono); }
 .coding-source span { width: .55rem; height: .55rem; border-radius: 50%; background: currentColor; }
 
