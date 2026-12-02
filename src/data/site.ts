@@ -5,6 +5,7 @@ export interface NavItem {
 }
 
 export const SITE_CONFIG = {
+  sourceUrl: 'https://github.com/mhsatgit/mhsatgit.github.io',
   owner: {
     name: 'Mohamed Hashin S.',
     fullName: 'Mohamed Hashin S',
