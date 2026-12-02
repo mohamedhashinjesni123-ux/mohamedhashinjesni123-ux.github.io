@@ -71,12 +71,15 @@ test.describe('Responsive 320px/390px header, Skills placement & Workbench conta
         expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(width + 1);
       }
 
-      const socials = page.getByRole('group', { name: 'Social profiles' }).getByRole('link');
-      await expect(socials).toHaveCount(2);
+      const headerLinks = page.getByRole('group', { name: 'Social profiles and portfolio source' });
+      const links = headerLinks.getByRole('link');
+      await expect(links).toHaveCount(3);
+      await expect(headerLinks.getByRole('link', { name: 'View portfolio source on GitHub' }))
+        .toHaveAttribute('href', 'https://github.com/mhsatgit/mhsatgit.github.io');
       const nameBox = await page.locator('.brand-name').boundingBox();
-      for (const social of await socials.all()) {
-        const box = await social.boundingBox();
-        if (!nameBox || !box) throw new Error('Header name or social link is missing.');
+      for (const link of await links.all()) {
+        const box = await link.boundingBox();
+        if (!nameBox || !box) throw new Error('Header name or link is missing.');
         expect(box.x).toBeGreaterThanOrEqual(nameBox.x + nameBox.width);
         expect(box.x + box.width).toBeLessThanOrEqual(width);
         expect(box.y).toBeLessThanOrEqual(nameBox.y);
@@ -497,7 +500,7 @@ test.describe('Cursor-following surface glow', () => {
 test.describe('Shared control feedback', () => {
   test('header links show a red press and still work as links', async ({ page }) => {
     await page.goto('/');
-    const socials = page.getByRole('group', { name: 'Social profiles' });
+    const socials = page.getByRole('group', { name: 'Social profiles and portfolio source' });
     const github = socials.getByRole('link', { name: 'Open GitHub profile' });
     const linkedin = socials.getByRole('link', { name: 'Open LinkedIn profile' });
     await expect(github).toHaveAttribute('href', 'https://github.com/mhsatgit');
