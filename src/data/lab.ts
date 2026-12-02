@@ -1,3 +1,5 @@
+import { getProjectBySlug } from './projects';
+
 export type LabCategory = 'experiments' | 'prototypes' | 'tooling' | 'research';
 
 export interface LabEntry {
@@ -64,6 +66,7 @@ export const LAB_ENTRIES: LabEntry[] = [
     limitations:
       'Reproduces the hackathon orchestration decision loop and recorded orbit.aayu.sh frames in-browser without a live K3d Kubernetes daemon or Linux kernel netem.',
     projectSlug: 'orbit',
+    repoUrl: getProjectBySlug('orbit')?.repoUrl,
     liveUrl: 'https://orbit.aayu.sh/',
     interactiveKind: 'orbit',
     controlsSummary: ['Steady / Surge / Migrate / Settled step tabs', 'Auto-play / Pause toggle', 'Load, Capacity Cap & netem Latency sliders', 'Run Simulation & Reset'],

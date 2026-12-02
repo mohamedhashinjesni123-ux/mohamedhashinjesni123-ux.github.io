@@ -2,6 +2,9 @@
 import '../../styles/pages.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { JOURNEY_MILESTONES } from '../../data/journey';
+import { getProjectBySlug } from '../../data/projects';
+
+const orbitRepoUrl = getProjectBySlug('orbit')?.repoUrl;
 ---
 
 <BaseLayout
@@ -73,6 +76,11 @@ import { JOURNEY_MILESTONES } from '../../data/journey';
                   {item.id === 'vit-parallax' && (
                     <a href="/lab/orbit-migration/" class="btn btn-secondary btn-compact">
                       Watch ORBIT Replay
+                    </a>
+                  )}
+                  {item.id === 'vit-parallax' && orbitRepoUrl && (
+                    <a href={orbitRepoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact btn-glow">
+                      ORBIT source on GitHub
                     </a>
                   )}
                 </div>

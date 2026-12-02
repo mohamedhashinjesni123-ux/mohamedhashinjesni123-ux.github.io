@@ -456,6 +456,7 @@ export const PROJECTS: ProjectRecord[] = [
       'Simulated architecture run on local K3d and Linux netem; modeled telemetry in the portfolio Lab reproduces the decision controller and recorded trace.',
     ],
     techStack: ['Kubernetes (K3d)', 'Linux netem', 'Python / Go Orchestration', 'Edge-Core Topology', 'Telemetry'],
+    repoUrl: 'https://github.com/aayushxr/orbit',
     liveUrl: 'https://orbit.aayu.sh/',
     labSlug: 'orbit-migration',
     journeyMilestoneId: 'vit-parallax',
