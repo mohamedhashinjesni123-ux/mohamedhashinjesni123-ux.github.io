@@ -523,6 +523,23 @@ test.describe('Shared control feedback', () => {
     await expect(page).toHaveURL(/\/projects\/$/);
   });
 
+  test('light-mode header shows the red press over hover and current-page styles', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#theme-toggle').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+
+    for (const name of ['Home', 'Projects']) {
+      const link = nav.getByRole('link', { name, exact: true });
+      await link.hover();
+      await page.mouse.down();
+      await expect(link).toHaveCSS('background-color', 'rgb(185, 28, 28)');
+      await expect(link).toHaveCSS('color', 'rgb(255, 255, 255)');
+      await page.mouse.move(1, 100);
+      await page.mouse.up();
+    }
+  });
+
   test('filter hover waits briefly while a press gives immediate red feedback', async ({ page }) => {
     await page.goto('/projects/');
     const systems = page.getByRole('button', { name: 'Systems', exact: true });
