@@ -523,7 +523,7 @@ test.describe('Shared control feedback', () => {
     await expect(page).toHaveURL(/\/projects\/$/);
   });
 
-  test('light-mode header shows the red press over hover and current-page styles', async ({ page }) => {
+  test('light-mode header keeps hover, press and release visually distinct', async ({ page }) => {
     await page.goto('/');
     await page.locator('#theme-toggle').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
@@ -532,11 +532,20 @@ test.describe('Shared control feedback', () => {
     for (const name of ['Home', 'Projects']) {
       const link = nav.getByRole('link', { name, exact: true });
       await link.hover();
+      const restingBackground = await link.evaluate((element) => getComputedStyle(element).backgroundColor);
       await page.mouse.down();
       await expect(link).toHaveCSS('background-color', 'rgb(185, 28, 28)');
       await expect(link).toHaveCSS('color', 'rgb(255, 255, 255)');
-      await page.mouse.move(1, 100);
+      // Keep this document open so the post-click flash and its cleanup can be observed.
+      await page.evaluate(() => window.addEventListener('click', (event) => event.preventDefault(), { capture: true, once: true }));
       await page.mouse.up();
+      await expect(link).toHaveClass(/is-press-flashing/);
+      await expect(link).toHaveCSS('background-color', 'rgb(185, 28, 28)');
+      await expect(link).not.toHaveClass(/is-press-flashing/);
+      expect(await link.evaluate((element) => ({
+        background: getComputedStyle(element).backgroundColor,
+        shadow: getComputedStyle(element).boxShadow,
+      }))).toEqual({ background: restingBackground, shadow: 'none' });
     }
   });
 

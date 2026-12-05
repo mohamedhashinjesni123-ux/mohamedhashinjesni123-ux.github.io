@@ -279,19 +279,23 @@ code {
   font-weight: 500;
   color: var(--text-secondary);
   border: 1px solid transparent;
-  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
 
-.nav-item:hover {
+/* Keep the press flash from blending into the next navigation state on release. */
+:is(.nav-item, .mobile-nav-link) {
+  transition: none;
+}
+
+.nav-item:hover:where(:not(.is-active, :active, .is-press-flashing)) {
   color: var(--text-primary);
   background: rgba(255, 255, 255, 0.04);
 }
 
-:root[data-theme='light'] .nav-item:hover:where(:not(:active, .is-press-flashing)) {
+:root[data-theme='light'] .nav-item:hover:where(:not(.is-active, :active, .is-press-flashing)) {
   background: rgba(17, 17, 22, 0.05);
 }
 
-.nav-item.is-active {
+.nav-item.is-active:where(:not(:active, .is-press-flashing)) {
   color: var(--text-primary);
   font-weight: 600;
   background: rgba(185, 28, 28, 0.24);
@@ -382,7 +386,7 @@ code {
   border: 1px solid transparent;
 }
 
-.mobile-nav-link.is-active {
+.mobile-nav-link.is-active:where(:not(:active, .is-press-flashing)) {
   color: var(--text-primary);
   background: rgba(185, 28, 28, 0.22);
   border-color: var(--border-accent);
