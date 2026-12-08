@@ -170,9 +170,25 @@ code {
   position: sticky;
   top: 0;
   z-index: 90;
-  background: var(--bg-header);
-  backdrop-filter: blur(14px);
+  background: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-header);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .site-header {
+    background: var(--bg-header);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header {
+    background: var(--bg-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 .header-inner {
@@ -257,7 +273,7 @@ code {
 
 .brand-sub {
   font-size: 0.72rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -361,7 +377,6 @@ code {
 
 .mobile-nav-drawer {
   border-top: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
   padding: 0.85rem 1rem 1.1rem;
 }
 

@@ -27,7 +27,8 @@
   --bg-surface: #100f14;
   --bg-surface-2: #15131a;
   --bg-elevated: #1c1821;
-  --bg-header: rgba(10, 9, 13, 0.88);
+  --bg-header: rgba(10, 9, 13, 0.7);
+  --shadow-header: 0 6px 20px rgba(0, 0, 0, 0.22), inset 0 1px rgba(255, 255, 255, 0.08);
 
   --text-primary: #f5f5f7;
   --text-secondary: #b5b5c0;
@@ -69,7 +70,8 @@
   --bg-surface: #ffffff;
   --bg-surface-2: #f4f4f7;
   --bg-elevated: #fff5f5;
-  --bg-header: rgba(255, 255, 255, 0.92);
+  --bg-header: rgba(255, 255, 255, 0.74);
+  --shadow-header: 0 6px 20px rgba(17, 17, 22, 0.08), inset 0 1px rgba(255, 255, 255, 0.65);
 
   --text-primary: #111116;
   --text-secondary: #3f3f48;
