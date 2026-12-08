@@ -110,7 +110,7 @@ const formatRank = (rank: number | null) => rank === null ? 'Rank unavailable' :
                 </defs>
                 {[12, 86, 160].map((y) => <line class="rating-gridline" x1="0" x2="600" y1={y} y2={y} />)}
                 {area && <polygon points={area} fill="url(#rating-area)" />}
-                <polyline class="rating-trace" points={trace} pathLength="1" fill="none" vector-effect="non-scaling-stroke" />
+                <polyline class="rating-trace" points={trace} fill="none" vector-effect="non-scaling-stroke" />
                 {points.map((point, index) => (
                   <circle
                     class:list={['rating-point', index === points.length - 1 && 'is-current']}

@@ -265,6 +265,27 @@ test.describe('Home SystemOverview state transitions, tooltips & visual captures
 });
 
 test.describe('Projects, Coding, Lab captures & simulators', () => {
+  test('shows a continuous LeetCode rating line after the animation', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/coding/');
+
+    const trace = page.locator('.rating-trace');
+    await trace.evaluate((line) => line.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await expect.poll(() => trace.evaluate((line: SVGPolylineElement) => {
+      const transform = line.getScreenCTM();
+      if (!transform) throw new Error('The rating line must be rendered.');
+
+      const missingSegments = [];
+      for (let index = 1; index < line.points.numberOfItems; index++) {
+        const start = line.points.getItem(index - 1);
+        const end = line.points.getItem(index);
+        const midpoint = new DOMPoint((start.x + end.x) / 2, (start.y + end.y) / 2).matrixTransform(transform);
+        if (!document.elementsFromPoint(midpoint.x, midpoint.y).includes(line)) missingSegments.push(index);
+      }
+      return missingSegments;
+    })).toEqual([]);
+  });
+
   test('captures Projects, Coding, Lab index, and running ORBIT Lab screenshots', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const afterDir = path.resolve(process.cwd(), 'test-results/after');

@@ -110,7 +110,7 @@
 .rating-plot svg { width: 100%; height: clamp(9rem, 22vw, 13rem); cursor: crosshair; }
 .rating-scale { display: flex; flex-direction: column; justify-content: space-between; padding: 1% 0; font: 500 .72rem var(--font-mono); color: var(--text-secondary); }
 .rating-gridline { stroke: var(--border-subtle); stroke-dasharray: 4 4; }
-.rating-trace { stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 1; animation: trace-reveal 950ms var(--ease-out) both; }
+.rating-trace { stroke: currentColor; stroke-width: 2; stroke-linejoin: round; animation: trace-reveal 950ms var(--ease-out); }
 .rating-point { opacity: 0; fill: currentColor; stroke: var(--bg-surface); stroke-width: 2; }
 .rating-point.is-current { opacity: 1; r: 6; }
 .rating-control { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .8rem; font-size: .875rem; }
@@ -137,7 +137,10 @@
 .difficulty-list dd { margin: 0; font: 700 1.02rem var(--font-mono); }
 
 @keyframes coding-enter { from { opacity: 0; transform: translateY(.5rem); } }
-@keyframes trace-reveal { from { stroke-dashoffset: 1; } }
+@keyframes trace-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
 @keyframes difficulty-reveal { from { transform: scaleX(0); } }
 
 @media (max-width: 750px) {
