@@ -784,11 +784,6 @@
   color: var(--text-primary);
 }
 
-.is-highlighted-tile {
-  border-color: var(--border-accent);
-  box-shadow: var(--shadow-red);
-}
-
 .trace-compare-box {
   padding: 0.65rem 0.85rem;
   border-radius: var(--radius-sm);

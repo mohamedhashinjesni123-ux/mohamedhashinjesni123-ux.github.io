@@ -327,16 +327,6 @@ test.describe('Projects, Coding, Lab captures & simulators', () => {
     await page.goto('/lab/', { waitUntil: 'networkidle' });
     await page.screenshot({ path: path.join(afterDir, 'lab-desktop.png') });
 
-    // CompassLink Lab
-    await page.goto('/lab/compasslink-motion/', { waitUntil: 'networkidle' });
-    await page.getByRole('button', { name: 'Roll 45°' }).click();
-    await expect(page.locator('#lab-tile-roll')).toHaveClass(/is-highlighted-tile/);
-    await page.locator('#lab-compass-yaw').fill('90');
-    await page.locator('#lab-compass-yaw').dispatchEvent('input');
-    await expect(page.locator('#lab-tile-yaw')).toHaveClass(/is-highlighted-tile/);
-    await page.locator('#lab-compass-reset').click();
-    await expect(page.locator('#lab-read-heading')).toHaveText('169.5°');
-
     // Cursorly Lab
     await page.goto('/lab/cursorly-trackpad/', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: 'Stable' }).click();

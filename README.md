@@ -31,6 +31,12 @@ npm run preview        # Preview the built static site locally
 npm run test:e2e       # Run Playwright E2E + axe-core WCAG 2.2 AA tests against dist/
 ```
 
+Set `PLAYWRIGHT_PORT` to use a different local preview port for browser tests. The default is `4321`.
+
+### CompassLink Lab
+
+At `/lab/compasslink-motion/`, drag the simulated phone or adjust pitch, roll and yaw to rotate both models. Choose Controller to open the landscape D-pad. Use the direction buttons or arrow keys to move, A to dash and B to center the ship. Reset restores the active mode. The lab runs entirely in the browser without device permissions.
+
 ### LeetCode sync
 
 The Pages workflow is scheduled hourly and also runs on pushes to `main` or on manual dispatch. It fetches the public `mohamed_hashin_s` LeetCode profile before building. The homepage and coding dashboard use the same data, and the dashboard displays the timestamp of the last successful sync.

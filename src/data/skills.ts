@@ -150,9 +150,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
         evidence: [
           {
             targetType: 'lab',
-            label: 'CompassLink 3D Lab',
+            label: 'CompassLink Motion & Controller Lab',
             href: '/lab/compasslink-motion/',
-            usage: 'Projected 3D handset geometry, axis vectors, and live orientation telemetry at 60 fps.',
+            usage: 'SVG compass and spacecraft graphics with synchronized 3D phone rotation and live controller input.',
           },
         ],
       },

@@ -134,10 +134,10 @@ export const PROJECTS: ProjectRecord[] = [
     testingEvidence: [
       'Verified live USB and wireless ADB telemetry streaming against the local pc/index.html 3D Canvas dashboard.',
       'Validated drag-to-orbit inspection and XInput readback profiles on Windows.',
-      'Browser Lab simulation includes deterministic unit tests for Euler-to-3D rotation projection and quaternion readout bounds.',
+      'Browser tests compare phone and PC rotations and check controller input from the keyboard, mouse and touchscreen.',
     ],
     limitations: [
-      'Live phone streaming requires Android USB/wireless debugging (ADB) and Windows host tooling; the browser Lab runs a self-contained simulated handset model.',
+      'Live streaming requires Android debugging (ADB) and Windows host tools. The Lab simulates the phone and PC in your browser.',
       'Virtual Xbox controller output depends on Windows virtual gamepad driver availability on the host machine.',
     ],
     techStack: ['Kotlin', 'SensorManager', 'Node.js', 'HTML5 Canvas', 'JavaScript', 'ADB', 'C# / PowerShell'],

@@ -47,7 +47,7 @@
 [data-lab-kind] .stat-tile { min-width: 0; }
 [data-lab-kind] .stat-tile-value { overflow-wrap: anywhere; }
 
-.compass-stage, .cursorly-stage {
+.cursorly-stage {
   position: relative;
   isolation: isolate;
   border-color: var(--lab-line);
@@ -55,33 +55,6 @@
     linear-gradient(var(--grid-line) 1px, transparent 1px) 50% 50% / 24px 24px,
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 50% 50% / 24px 24px,
     radial-gradient(ellipse at 50% 60%, var(--lab-wash), var(--bg-main) 75%);
-}
-.compass-stage canvas { max-width: 460px; }
-.compass-dial {
-  position: absolute;
-  inset: .7rem .7rem auto auto;
-  width: clamp(3.25rem, 8vw, 5rem);
-  aspect-ratio: 1;
-  border: 1px solid var(--lab-line);
-  border-radius: 50%;
-  color: var(--lab-accent);
-  background: var(--bg-main);
-  font: 600 .65rem var(--font-mono);
-  pointer-events: none;
-}
-.compass-dial span { position: absolute; }
-.compass-dial span:nth-child(1) { top: .2rem; left: 50%; translate: -50% 0; }
-.compass-dial span:nth-child(2) { right: .2rem; top: 50%; translate: 0 -50%; }
-.compass-dial span:nth-child(3) { bottom: .2rem; left: 50%; translate: -50% 0; }
-.compass-dial span:nth-child(4) { left: .2rem; top: 50%; translate: 0 -50%; }
-.compass-dial i {
-  position: absolute;
-  inset: 23% 43%;
-  background: linear-gradient(var(--lab-accent) 50%, var(--text-muted) 50%);
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-}
-
-.cursorly-stage {
   display: grid;
   grid-template-columns: clamp(4.25rem, 26%, 9rem) minmax(0, 1fr);
   align-items: stretch;

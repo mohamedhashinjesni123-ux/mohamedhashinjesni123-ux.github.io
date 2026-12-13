@@ -22,20 +22,20 @@ export interface LabEntry {
 export const LAB_ENTRIES: LabEntry[] = [
   {
     slug: 'compasslink-motion',
-    title: 'CompassLink Motion & 3D Orientation Lab',
-    subtitle: 'Interactive 3D Handset Wireframe & Quaternion Telemetry',
+    title: 'CompassLink Motion & Controller Lab',
+    subtitle: 'Android motion and controller input on a PC',
     category: 'experiments',
     categoryLabel: 'Experiments',
-    status: 'Interactive Canvas Simulation',
+    status: 'Browser simulation',
     purpose:
-      'Inspect how smartphone pitch, roll, and yaw rotation angles project onto a 3D handset wireframe and derive normalized [w, z] quaternion readouts.',
+      'Drag the phone to mirror its rotation on the PC, or switch to Controller to pilot a spacecraft.',
     limitations:
-      'Simulated browser telemetry using Euler-angle composition and drag-to-orbit input; hardware Android SensorManager + ADB reverse TCP (:8765) runs in the companion app.',
+      'Both devices run in this page. The real CompassLink app uses Android sensors and an ADB connection to send motion and controller input to Windows.',
     projectSlug: 'compasslink',
     repoUrl: 'https://github.com/mhsatgit/compasslink',
     interactiveKind: 'compasslink',
-    controlsSummary: ['Drag-to-orbit canvas', 'Pitch / Roll / Yaw sliders', 'Recorded motion sample', 'Deterministic Reset'],
-    outputsSummary: ['3D projected handset & Z-axis vector', 'Heading, Pitch, Roll degrees', 'Quaternion (W, Z) & stage details'],
+    controlsSummary: ['Drag the phone or adjust three angles', 'Landscape directional pad and action buttons', 'Reset'],
+    outputsSummary: ['A 3D phone on the PC mirrors pitch, roll and yaw.', 'Controller inputs move the spacecraft and update its coordinates.'],
   },
   {
     slug: 'cursorly-trackpad',

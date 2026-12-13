@@ -1,0 +1,112 @@
+---
+import '../styles/compasslink.css';
+
+const axes = [
+  { id: 'pitch', name: 'Pitch', limit: 65, initial: -14 },
+  { id: 'roll', name: 'Roll', limit: 180, initial: 8 },
+  { id: 'yaw', name: 'Yaw', limit: 180, initial: -22 },
+];
+---
+<section class="surface-card compass-lab" aria-label="CompassLink simulator"
+  style={Object.fromEntries(axes.map(({id, initial}) => [`--${id}`, `${initial}deg`]))}>
+  <div class="cl-toolbar">
+    <div class="cl-switch" role="group" aria-label="Phone mode">
+      <button type="button" data-mode-btn="orientation" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>
+        Orientation
+      </button>
+      <button type="button" data-mode-btn="controller" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10q3 0 4 5l1 7q0 4-4 2l-3-3H9l-3 3q-4 2-4-2l1-7q1-5 4-5ZM6 11h4M8 9v4m7-1h.2M18 9.5h.2"/></svg>
+        Controller
+      </button>
+    </div>
+    <button type="button" id="lab-compass-reset" aria-label="Reset">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+      <span>Reset</span>
+    </button>
+  </div>
+
+  <div class="cl-stage">
+    <div class="cl-mobile">
+      <div class="cl-drag" role="group" aria-label="Phone input. Drag to rotate or use the angle sliders.">
+        <div class="cl-model cl-phone" aria-hidden="true">
+          <div class="cl-back"></div>
+          <div class="cl-face">
+            <strong>CompassLink</strong>
+            <svg class="cl-dial" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="57" fill="none" stroke="#4e878c" stroke-dasharray="1 4"/>
+              <circle cx="60" cy="60" r="39" fill="none" stroke="#33555f"/>
+              <text x="60" y="17">N</text><text x="108" y="64">E</text><text x="60" y="112">S</text><text x="12" y="64">W</text>
+              <g><path d="M60 26 70 60 60 56 50 60Z" fill="#ff7379"/><path d="M60 94 70 60 60 64 50 60Z" fill="#a1fff2"/></g>
+            </svg>
+            <span class="cl-angle">{axes[2].initial}°</span>
+            <small>Drag to rotate</small>
+          </div>
+        </div>
+      </div>
+      <div class="cl-pad" role="group" aria-label="Landscape phone controller" hidden>
+        <div class="cl-cross">
+          {['Up', 'Left', 'Right', 'Down'].map((dir) => (
+            <button type="button" aria-label={`Move ${dir.toLowerCase()}`} data-input={dir}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+            </button>
+          ))}
+        </div>
+        <div class="cl-actions">
+          <button type="button" data-input="Center" aria-label="B · Center">B</button>
+          <button type="button" data-input="Dash" aria-label="A · Dash">A</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cl-link" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg>
+    </div>
+
+    <div class="cl-desktop">
+      <div class="cl-monitor" role="group" aria-label="PC screen">
+        <div class="cl-bar">
+          <strong>CompassLink<span>3D</span></strong>
+          <span class="cl-status">Simulated link</span>
+        </div>
+        <div class="cl-view">
+          <div class="cl-projection" aria-hidden="true">
+            <div class="cl-model cl-replica">
+              <div class="cl-back"></div>
+              <div class="cl-face">
+                <svg viewBox="0 0 100 100"><path d="M50 20 70 74 50 62 30 74Z"/></svg>
+              </div>
+            </div>
+          </div>
+          <dl>
+            {axes.map(({ id, name, initial }) => (
+              <div><dt>{name}</dt><dd id={`lab-read-${id}`}>{initial}°</dd></div>
+            ))}
+          </dl>
+        </div>
+        <div class="cl-space" hidden>
+          <div class="cl-flight">
+            <svg class="cl-ship" viewBox="0 0 40 40" aria-label="Spacecraft" role="img">
+              <path d="M12 13 0 20 12 27Z" fill="#ffa052"/>
+              <path d="M13 16 5 20 13 24Z" fill="#fff0af"/>
+              <path d="M8 3 23 12 23 28 8 37 12 20Z" fill="#ff6f78" stroke="#ffafb7"/>
+              <path d="M10 15 23 12 39 20 23 28 10 25Z" fill="#e5f5ff"/>
+              <path d="M10 20H39L23 28 10 25Z" fill="#8aa3c7"/>
+              <path d="M18 16 27 20 18 24Z" fill="#087697"/>
+            </svg>
+          </div>
+          <div class="cl-readback" role="status"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cl-sliders">
+    {axes.map(({ id, name, limit, initial }) => (
+      <label>
+        <span>{name}</span><strong aria-hidden="true">{initial}°</strong>
+        <input id={`lab-compass-${id}`} type="range" min={-limit} max={limit} value={initial} />
+      </label>
+    ))}
+  </div>
+  <p class="cl-guide" hidden>Use the D-pad or arrow keys to move. <b>A</b> dashes forward and <b>B</b> returns to center.</p>
+</section>

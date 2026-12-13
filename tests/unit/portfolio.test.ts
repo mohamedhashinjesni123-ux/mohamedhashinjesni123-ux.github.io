@@ -12,6 +12,7 @@ import {
   DEFAULT_COMPASS_ANGLES,
   rotateAndProjectPoint,
 } from '../../src/simulations/compasslink';
+import { moveShip } from '../../src/simulations/compasslink-lab';
 import { OneEuroFilter2D, SubpixelAccumulator } from '../../src/simulations/cursorly';
 import { evaluateOrbitMigration } from '../../src/simulations/orbit';
 import { evaluateFairScoreTeachingModel, FAIRSCORE_PRESETS } from '../../src/simulations/fairscore';
@@ -76,6 +77,17 @@ describe('Coding snapshot validation', () => {
 });
 
 describe('CompassLink 3D math & telemetry', () => {
+  it('dashes in the last direction and keeps movement inside the PC screen', () => {
+    const start = { x: 50, y: 50, facing: 'Right' as const };
+    const up = moveShip(start, 'Up');
+    expect(moveShip(up, 'Dash')).toEqual({ x: 50, y: 25, facing: 'Up' });
+    const edge = moveShip({ ...up, y: 5 }, 'Dash');
+    expect(edge.y).toBe(0);
+    expect(moveShip(edge, 'Up')).toEqual(edge);
+    expect(moveShip({ x: 95, y: 50, facing: 'Right' }, 'Dash').x).toBe(100);
+    expect(moveShip(edge, 'Center')).toEqual(start);
+  });
+
   it('clamps pitch bounds and outputs deterministic bounded telemetry', () => {
     expect(clampPitch(5)).toBe(1.1);
     expect(clampPitch(-5)).toBe(-1.1);

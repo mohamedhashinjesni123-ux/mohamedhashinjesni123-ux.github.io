@@ -2,6 +2,7 @@
 import '../../styles/pages.css';
 import '../../styles/lab.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CompassLinkLab from '../../components/CompassLinkLab.astro';
 import { LAB_ENTRIES, type LabEntry } from '../../data/lab';
 import { getProjectBySlug } from '../../data/projects';
 import { evaluateFairScoreTeachingModel, FAIRSCORE_PRESETS } from '../../simulations/fairscore';
@@ -28,7 +29,6 @@ const initialFairScore = entry.interactiveKind === 'fairscore'
   : null;
 
 const tryFirstHints: Record<string, string> = {
-  compasslink: 'Drag the handset or choose an orientation preset. The heading dial and quaternion update together.',
   cursorly: 'Replay the same gesture with Stable and Responsive filtering to compare how closely the cursor follows the raw input.',
   orbit: 'Try a traffic surge or higher WAN delay, then play the recorded trace to follow an actual migration.',
   fairscore: 'Pick an applicant preset and compare the two scoring modes for the same input.',
@@ -76,61 +76,9 @@ const tryFirstHints: Record<string, string> = {
       </div>
     </header>
 
-    <p class="lab-instruction">{tryFirstHints[entry.interactiveKind]}</p>
-
-    <!-- Interactive Simulator Section -->
-    {entry.interactiveKind === 'compasslink' && (
-      <section class="lab-workbench-grid" aria-label="CompassLink 3D orientation experiment">
-        <div class="surface-card lab-output">
-          <div class="lab-stage-box compass-stage">
-            <div class="compass-dial" aria-hidden="true">
-              <span>N</span><span>E</span><span>S</span><span>W</span><i id="lab-compass-needle"></i>
-            </div>
-            <canvas
-              id="lab-compass-canvas"
-              width="380"
-              height="240"
-              aria-label="Interactive 3D smartphone orientation wireframe"
-            ></canvas>
-            <span class="tech-tag">Simulated Telemetry · Drag canvas or scrub sliders</span>
-          </div>
-
-          <div class="stats-grid-4">
-            <div id="lab-tile-yaw" class="stat-tile"><span class="stat-tile-label">Heading (Z / Yaw)</span><span id="lab-read-heading" class="stat-tile-value" style="font-size:1.15rem;">169.5°</span></div>
-            <div id="lab-tile-pitch" class="stat-tile"><span class="stat-tile-label">Pitch (X)</span><span id="lab-read-pitch" class="stat-tile-value" style="font-size:1.15rem;">-18.3°</span></div>
-            <div id="lab-tile-roll" class="stat-tile"><span class="stat-tile-label">Roll (Y)</span><span id="lab-read-roll" class="stat-tile-value" style="font-size:1.15rem;">+9.2°</span></div>
-            <div class="stat-tile"><span class="stat-tile-label">Quat (W, Z)</span><span id="lab-read-quat" class="stat-tile-value" style="font-size:1.15rem;">0.96, 0.23</span></div>
-          </div>
-        </div>
-
-        <div class="surface-card lab-controls-panel">
-          <h2 class="case-section-title" style="margin:0;">Orientation Controls</h2>
-          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-            <button type="button" id="lab-compass-sample" class="btn btn-primary btn-compact" aria-pressed="false">Play Sample</button>
-            <button type="button" id="lab-compass-auto" class="btn btn-secondary btn-compact" aria-pressed="false">Auto Orbit</button>
-            <button type="button" id="lab-compass-reset" class="btn btn-secondary btn-compact">Reset</button>
-          </div>
-          <div class="lab-options" role="group" aria-label="Orientation presets">
-            <button type="button" class="filter-btn" data-compass-preset="0,0,0">Level</button>
-            <button type="button" class="filter-btn" data-compass-preset="45,0,0">Pitch 45°</button>
-            <button type="button" class="filter-btn" data-compass-preset="0,45,0">Roll 45°</button>
-            <button type="button" class="filter-btn" data-compass-preset="0,0,90">Yaw 90°</button>
-          </div>
-          <label class="control-field">
-            <span class="control-field-head"><span>Pitch (° · X-Axis)</span><strong id="lab-compass-pitch-val">-18°</strong></span>
-            <input id="lab-compass-pitch" type="range" min="-60" max="60" value="-18" />
-          </label>
-          <label class="control-field">
-            <span class="control-field-head"><span>Roll (° · Y-Axis)</span><strong id="lab-compass-roll-val">9°</strong></span>
-            <input id="lab-compass-roll" type="range" min="-60" max="60" value="9" />
-          </label>
-          <label class="control-field">
-            <span class="control-field-head"><span>Yaw (° · Z-Axis)</span><strong id="lab-compass-yaw-val">28°</strong></span>
-            <input id="lab-compass-yaw" type="range" min="-180" max="180" value="28" />
-          </label>
-        </div>
-      </section>
-    )}
+    {entry.interactiveKind === 'compasslink'
+      ? <CompassLinkLab />
+      : <p class="lab-instruction">{tryFirstHints[entry.interactiveKind]}</p>}
 
     {entry.interactiveKind === 'cursorly' && (
       <section class="lab-workbench-grid" aria-label="Cursorly trackpad and One Euro filter experiment">
@@ -528,6 +476,8 @@ const tryFirstHints: Record<string, string> = {
       });
     });
 
-    window.addEventListener('pagehide', cleanup, { once: true });
+    window.addEventListener('pagehide', (event) => {
+      if (!event.persisted) cleanup();
+    });
   </script>
 </BaseLayout>
